@@ -1,0 +1,117 @@
+{
+ "case": {
+  "name": "evo_L0_g5_L0087_k1",
+  "design": "folder:/tmp/car/cfd",
+  "k": 1,
+  "bg_div": 12.889,
+  "iters": 1000,
+  "mesh_np": 1,
+  "mesh_decompose": "scotch"
+ },
+ "converged": true,
+ "adjoint_repo_sha": "9ab9092debd0e0297b290d886bf45a765045448c",
+ "protocol": "fresh wall-resolved mesh, production linearUpwind, cold, 1000 its, score its 200-1000",
+ "wall_s": 10900.5,
+ "prodcheck": {
+  "D20_half_N": 0.23235568547981295,
+  "wall_s": 10897.9,
+  "converged": true,
+  "residual_p": 0.0034997919727898,
+  "force_osc": 0.09099179686552335,
+  "force_drift": 0.0011206013685408594,
+  "run_dir": "",
+  "force_mean_stderr": 0.003633528364429885,
+  "morph_fallback": false,
+  "folder": "/tmp/car/cfd",
+  "scheme": "production linearUpwind",
+  "mesh": "fresh",
+  "resolution": "resolved",
+  "iterations": 1000,
+  "n_proc": 4,
+  "y_plus_min": 0.050131809138312076,
+  "y_plus_max": 57.355872551635024,
+  "n_cells": 2098805,
+  "run_dir_kept": "/home/runner/work/stem-racing-evolution/stem-racing-evolution/out/evo_L0_g5_L0087_k1/state"
+ },
+ "cells": 2098805,
+ "y_plus_min": 0.050131809138312076,
+ "y_plus_max": 57.355872551635024,
+ "solver_converged": true,
+ "iterations_run": 1000,
+ "drag_mN": 231.61148787834006,
+ "drag_block_se_mN": 0.34313788466230927,
+ "drag_blocks_mN": [
+  230.9960435911887,
+  231.0612960062639,
+  232.0329264360945,
+  232.3556854798131
+ ],
+ "lift_mN": 75.6256293162432,
+ "steady_drag": {
+  "iterations": 500,
+  "block": 100,
+  "block_means_mN": [
+   230.6700323246544,
+   232.1049004785252,
+   231.96095239366386,
+   232.06255489488936,
+   232.64881606473682
+  ],
+  "span_mN": 1.9787837400824344
+ },
+ "steady_lift": {
+  "iterations": 500,
+  "block": 100,
+  "block_means_mN": [
+   72.1576391391906,
+   80.1217452256672,
+   72.53266740764342,
+   79.83089206047926,
+   74.69177407660305
+  ],
+  "span_mN": 7.964106086476605
+ },
+ "body_drag_mN": 83.29199946675014,
+ "wheels_drag_mN": 148.31948841158993,
+ "mesh": {
+  "mesh_np": 1,
+  "mesh_decompose": null,
+  "polymesh_sha256": "0a53a2ab07b32e68b1198fd832979fc04aeb4e47a34bd3bdbfeebb6f2c88b65b",
+  "polymesh_files": [
+   "constant/polyMesh/points",
+   "constant/polyMesh/faces",
+   "constant/polyMesh/owner",
+   "constant/polyMesh/neighbour",
+   "constant/polyMesh/boundary",
+   "0/polyMesh/points"
+  ],
+  "snappy_s": 3026.86,
+  "layers": {
+   "car": {
+    "faces": 32842,
+    "target": 11,
+    "layers": 3.15,
+    "thickness_pct": 51.0
+   },
+   "wheelF": {
+    "faces": 17722,
+    "target": 11,
+    "layers": 6.42,
+    "thickness_pct": 82.5
+   },
+   "wheelR": {
+    "faces": 20153,
+    "target": 11,
+    "layers": 6.78,
+    "thickness_pct": 84.1
+   }
+  },
+  "layer_coverage_pct": 45.49,
+  "cells": 2098805,
+  "points": 2271376,
+  "faces": 6464630,
+  "mesh_ok": true,
+  "max_skewness": 3.148364241381312,
+  "max_nonortho": 74.92754805840102
+ }
+}
