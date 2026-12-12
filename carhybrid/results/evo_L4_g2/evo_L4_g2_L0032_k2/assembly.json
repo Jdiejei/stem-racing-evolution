@@ -1,0 +1,1448 @@
+{
+  "W_mm": 138.0,
+  "x_front_mm": 55.4,
+  "d_halo_mm": 23.1,
+  "wheel_design": {
+    "design": "team_stl",
+    "front": {
+      "R_mm": 14.12335857108701,
+      "width_mm": 13.25,
+      "mass_g": 1.1778073438006265,
+      "I_gmm2": 126.79761212820293
+    },
+    "rear": {
+      "R_mm": 14.123290438612457,
+      "width_mm": 17.25,
+      "mass_g": 1.3224098391202452,
+      "I_gmm2": 154.83210776069305
+    },
+    "mean_I_kg_m2": 1.40814859944448e-07
+  },
+  "wheel_moi_kg_m2": 1.40814859944448e-07,
+  "extra_surfaces": [
+    {
+      "name": "wheelF",
+      "stl": "/tmp/car/evo/parts/wheelF.stl",
+      "cfd_stl": "/tmp/car/evo/parts/wheelF_cfd.stl",
+      "rotating": {
+        "origin": [
+          0.0554,
+          0.029875,
+          0.013823324504849733
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "omega": -1416.0971797491663
+      }
+    },
+    {
+      "name": "wheelR",
+      "stl": "/tmp/car/evo/parts/wheelR.stl",
+      "cfd_stl": "/tmp/car/evo/parts/wheelR_cfd.stl",
+      "rotating": {
+        "origin": [
+          0.19340000000000002,
+          0.024875,
+          0.013823324504849733
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "omega": -1416.0971797491663
+      }
+    },
+    {
+      "name": "supports",
+      "stl": "/tmp/car/evo/parts/supports.stl",
+      "rotating": null
+    },
+    {
+      "name": "halo",
+      "stl": "/tmp/car/evo/parts/halo.stl",
+      "rotating": null
+    },
+    {
+      "name": "nose",
+      "stl": "/tmp/car/evo/parts/nose.stl",
+      "rotating": null
+    },
+    {
+      "name": "fwing",
+      "stl": "/tmp/car/evo/parts/fwing.stl",
+      "rotating": null
+    },
+    {
+      "name": "rwing",
+      "stl": "/tmp/car/evo/parts/rwing.stl",
+      "rotating": null
+    },
+    {
+      "name": "tethers",
+      "stl": "/tmp/car/evo/parts/tethers.stl",
+      "rotating": null
+    }
+  ],
+  "parts_mass_g": {
+    "nose": 2.8286936045746742,
+    "fwing": 2.0640276563496087,
+    "rwing": 3.878727429069609,
+    "tethers": 0.1607123050768343
+  },
+  "fixed_hardware_kwargs": {
+    "co2_cartridge_mass_kg": 0.02115,
+    "co2_cartridge_com": [
+      0.2376,
+      0.0,
+      0.031
+    ],
+    "rear_wing_mass_kg": 0.008932160995070727,
+    "rear_wing_com": [
+      0.11569938757412224,
+      0.0,
+      0.02979093299334414
+    ],
+    "wheels_axles_mass_kg": 0.013930506704589521,
+    "wheels_axles_com": [
+      0.12178423092156059,
+      0.0,
+      0.013071916001055325
+    ],
+    "wheels_front_mass_kg": 0.0072251071051136016,
+    "wheels_front_com": [
+      0.05535192698074427,
+      0.0,
+      0.011918619014248412
+    ],
+    "wheels_rear_mass_kg": 0.006705399599475919,
+    "wheels_rear_com": [
+      0.1933654251652821,
+      0.0,
+      0.014314600218463635
+    ],
+    "halo_mass_kg": 0.00107,
+    "halo_com": [
+      0.0875,
+      0.0,
+      0.0345
+    ]
+  },
+  "gates": {
+    "T7.5_diameter_min": 0.24664900969946757,
+    "T7.5_diameter_max": 3.7533509903005324,
+    "T7.4_front_contact": 0.25,
+    "T7.4_rear_contact": 0.25,
+    "T7.2_front_gap": 8.5,
+    "T7.2_rear_gap": 2.5,
+    "T7.12.1_front_support_in_cylinder": 1.5255671893753142,
+    "T3.7_front_support_clearance": 0.6233243942260742,
+    "T7.13_front_support_clear_of_claw": 0.6233214612365892,
+    "load_front_arm_stress": 16.228562860117535,
+    "load_front_saddle_stress": 12.785712999813196,
+    "load_front_stub_stress": 12.200086886222959,
+    "load_front_disc_stress": 10.559198049309167,
+    "load_front_bearing_sag": 0.015514486622435097,
+    "load_front_foam_bearing": 0.20943319792046505,
+    "fit_front_one_piece": 0.0,
+    "fit_front_closed_solid": 0.0,
+    "fit_front_arm_reaches_disc": 13.521368746459483,
+    "fit_front_disc_in_rim": 1.2200000000000006,
+    "fit_front_hubcap_in_rim": 1.2200000000000006,
+    "T3.7_front_hubcap_clearance": 0.6233245048497338,
+    "machining_front_foam_over_slot": 0.3074,
+    "fit_front_flush_with_the_underside": 0.09399669521366824,
+    "machining_front_slot_cut_from_below": 0.19921999999999934,
+    "fit_front_clear_of_chamber_wall": 0.0,
+    "T7.12.1_rear_support_in_cylinder": 2.123317133408751,
+    "T3.7_rear_support_clearance": 0.6233243942260742,
+    "T7.13_rear_support_clear_of_claw": 0.6233171334087508,
+    "load_rear_arm_stress": 8.317036012668673,
+    "load_rear_saddle_stress": 14.394062045077513,
+    "load_rear_stub_stress": 12.22212509163155,
+    "load_rear_disc_stress": 8.84647680088832,
+    "load_rear_bearing_sag": 0.07784352705435531,
+    "load_rear_foam_bearing": 0.35039969876391586,
+    "fit_rear_one_piece": 0.0,
+    "fit_rear_closed_solid": 0.0,
+    "fit_rear_arm_reaches_disc": 4.561884512007236,
+    "fit_rear_disc_in_rim": 1.2200000000000006,
+    "fit_rear_hubcap_in_rim": 1.2200000000000006,
+    "T3.7_rear_hubcap_clearance": 0.6233245048497338,
+    "machining_rear_foam_over_slot": 0.29986000000000124,
+    "fit_rear_flush_with_the_underside": 0.13787886731970075,
+    "machining_rear_slot_cut_from_below": 0.1913900000000009,
+    "fit_rear_clear_of_chamber_wall": 0.0,
+    "T8.2_nose_cone_overhang": 6.600000000000001,
+    "T8.5.1_nose_height": 0.20000076293945312,
+    "T8.5.1_nose_half_width": 3.087047576904297,
+    "T3.7_nose_clearance": 0.894707441329956,
+    "nose_joint_foam_stress": 0.3967860708608955,
+    "nose_joint_abs_stress": 19.896786070860895,
+    "nose_foam_inside_block": 5.1508941650390625,
+    "nose_foam_not_thin": 0.0,
+    "nose_foam_behind_wing_attachment": 4.649998474121094,
+    "nose_tenon_pocket_walls": 2.75,
+    "fw_supported": 0.0,
+    "T8.5.2_fw_ahead_of_ref_A": 5.999998474121092,
+    "T8.2_fw_inside_overhang": 16.06627712249756,
+    "T8.5.2_fw_height_outboard": 10.655324935913086,
+    "T8.6.1_fw_segment": 0.6000012934837358,
+    "T8.6.2_fw_chord_min": 2.9337240000000016,
+    "T8.6.2_fw_chord_max": 7.0662759999999984,
+    "T8.6.3_fw_thickness_min": 0.6900586,
+    "T8.6.3_fw_thickness_max": 3.3099414,
+    "T8.7_fw_track": 1.655329704284668,
+    "T3.4_fw_width_max": 5.479053497314453,
+    "T8.7_fw_wheel": 2.8766739692713585,
+    "T6.1_fw_tether_corridor": 1.0,
+    "T8.7_fw_nose": 0.11337154746925648,
+    "T8.7_fw_body": 0.9189468752666778,
+    "T9.4.1_rw_behind_ref_B": 3.521035766601557,
+    "T9.4.2_rw_overhang": 12.841787719726568,
+    "T9.4.3_rw_height": 0.44335174560546875,
+    "T3.4_rw_width": 8.865009307861328,
+    "T3.7_rw_clearance": 37.415836334228516,
+    "T9.5.1_rw_span": 0.20000076293945312,
+    "T9.5.2_rw_chord_min": 0.3000000000000007,
+    "T9.5.2_rw_chord_max": 9.7,
+    "T9.5.3_rw_thick_min": 0.3040774760656362,
+    "T9.5.3_rw_thick_max": 3.695922523934364,
+    "T9.5.4_rw_height_deviation": 5.253236336056938,
+    "T9.6_rw_clear_air": 0.4185315235863296,
+    "T9.7_rw_seen_from_front": 5.334888458251953,
+    "rw_T7.9_zones": 1.0,
+    "rw_supported": 1.0,
+    "team_rw_no_centre_strut": 3.070259380340576,
+    "rw_support_wheel_clear": 28.653696611335484,
+    "rw_support_T7.9_zones": 1.0,
+    "rw_support_abs_stress": 18.67,
+    "T6.1_front_guide": 5.0,
+    "T6.1_rear_guide": 5.0,
+    "T6.2_id_min": 1.0,
+    "T6.2_id_max": 1.5,
+    "T3.7_tether_clearance": 0.5
+  },
+  "failed_gates": [],
+  "front_wing": {
+    "pieces": 2,
+    "chord_mm": 17.933724,
+    "te_gap_mm": 5.9999993,
+    "z_mm": 8.0000025,
+    "tip_y_mm": 36.5,
+    "root_y_mm": 7.9999945,
+    "support": {
+      "aim_out_deg": 39.230705,
+      "aim_fwd_deg": -12.635419,
+      "leave": 0.764091,
+      "arrive": 0.681268,
+      "chord_mm": 13.422383,
+      "thick_mm": 2.883056,
+      "flare": 1.714739,
+      "round": 2.516395,
+      "mid_x": 0.213111,
+      "mid_y": 0.037517,
+      "mid_z": -0.27249,
+      "swell": 1.570976
+    }
+  },
+  "rear_wing": {
+    "chord_mm": 15.3,
+    "t_mm": 2.3,
+    "half_span_mm": 25.5,
+    "x_le_mm": 3.5,
+    "lift_mm": 0.0,
+    "camber": 0.0,
+    "camber_pos": 0.4,
+    "rise_mm": 10.536618,
+    "rise_p": 2.193956,
+    "sweep_mm": 8.25821,
+    "sweep_p": 1.56375,
+    "tip_chord_ratio": 0.702238,
+    "tip_t_ratio": 1.0,
+    "support": {
+      "aim_out_deg": 30.371713,
+      "aim_fwd_deg": 7.684689,
+      "leave": 0.304896,
+      "arrive": 0.355898,
+      "chord_mm": 7.6739,
+      "thick_mm": 4.036501,
+      "flare": 1.677508,
+      "round": 2.736662,
+      "mid_x": 0.513132,
+      "mid_y": 0.09615,
+      "mid_z": 0.285342,
+      "swell": 0.966148,
+      "root": 0.45637
+    }
+  },
+  "nose": {
+    "length_mm": 39.4,
+    "k": 0.5,
+    "p": 2.5,
+    "tip_z_mm": 10.0,
+    "blend_after_ref_a_mm": 1.0,
+    "root_scale": 1.0,
+    "wall_mm": 1.0,
+    "material": "ABS"
+  },
+  "support": {
+    "chord_mm": 11.945072,
+    "t_mm": 2.350552,
+    "taper": 1.023888,
+    "fillet_mm": 3.417301,
+    "saddle_h_mm": 3.0,
+    "disc_r_mm": 12.0,
+    "disc_recess_mm": 1.0,
+    "hubcap": true,
+    "material_g_cm3": 1.04
+  },
+  "info": {
+    "support_engine": {
+      "front": {
+        "tag": "front",
+        "t_mm": 3.3413324411865406,
+        "saddle_h_mm": 3.0,
+        "chord_mm": 11.945072,
+        "y_body_side_mm": 11.178631253540516,
+        "chord_used_mm": 11.945072,
+        "short_columns": 158.0,
+        "ceiling_max_z_mm": 20.63506,
+        "saddle_dropped_mm3": 0.1434,
+        "saddle_outside_cylinder_mm3": 0.0,
+        "plate_root_y_mm": 9.178631253540516,
+        "plate_bottom_z_mm": 6.04532,
+        "disc_t_mm": 1.05,
+        "disc_stress_mpa": 9.440801950690833,
+        "y_disc_inner_mm": 23.2,
+        "disc_lever_mm": 0.3,
+        "disc_sag_mm": 0.014498374424275208,
+        "arm_span_mm": 12.021368746459483,
+        "arm_dropped_mm3": 0.0,
+        "allow_mpa": 20.0,
+        "stress_at_y_mm": 28.382537688442213,
+        "journal_stress_mpa": 6.393733426738433,
+        "root_d_mm": 5.8,
+        "stub_stress_mpa": 7.799913113777042,
+        "stub_sag_mm": 0.012937468521777927,
+        "specks_mm3": 0.0,
+        "pieces": 1.0,
+        "loose_mm3": 0.0,
+        "pinch_edges_left": 0.0,
+        "slot_mm3": 802.5941181854415,
+        "arm_stress_mpa": 3.7714371398824644,
+        "arm_stress_at_y_mm": 12.099505772498938,
+        "saddle_stress_mpa": 7.214287000186804,
+        "arm_sag_mm": 0.10704967043151176,
+        "saddle_rotation_sag_mm": 0.016372371211062234,
+        "sag_mm": 0.1344855133775649,
+        "foam_bearing_mpa": 0.29056680207953495,
+        "sizing_iterations": 2.0,
+        "disc_r_mm": 12.0,
+        "underside_step_mm": 0.05600330478633175,
+        "slot_columns_tested": 3317.0,
+        "design_variant": 0.0,
+        "design_variant_params": {
+          "chord_mm": 11.945072,
+          "saddle_h_mm": 3.0
+        },
+        "part_g_each": 2.5655690500204007,
+        "foam_removed_g_each": 0.13082284126422697,
+        "net_g_each": 2.4347462087561738
+      },
+      "rear": {
+        "tag": "rear",
+        "t_mm": 2.350552,
+        "saddle_h_mm": 3.0,
+        "chord_mm": 11.945072,
+        "y_body_side_mm": 13.138115487992764,
+        "chord_used_mm": 11.945072,
+        "short_columns": 792.0,
+        "ceiling_max_z_mm": 29.68991,
+        "saddle_dropped_mm3": 4.9481,
+        "saddle_outside_cylinder_mm3": 0.0,
+        "plate_root_y_mm": 6.638115487992758,
+        "plate_bottom_z_mm": 11.85625,
+        "disc_t_mm": 1.05,
+        "disc_stress_mpa": 11.15352319911168,
+        "y_disc_inner_mm": 16.2,
+        "disc_lever_mm": 0.3,
+        "disc_sag_mm": 0.023502066740985327,
+        "arm_span_mm": 3.0618845120072358,
+        "arm_dropped_mm3": 0.0,
+        "allow_mpa": 20.0,
+        "stress_at_y_mm": 23.402010050251256,
+        "journal_stress_mpa": 6.393733426738433,
+        "root_d_mm": 5.8,
+        "stub_stress_mpa": 7.77787490836845,
+        "stub_sag_mm": 0.028315787444621987,
+        "specks_mm3": 0.0,
+        "pieces": 1.0,
+        "loose_mm3": 0.0,
+        "pinch_edges_left": 0.0,
+        "slot_mm3": 674.4863969776937,
+        "arm_stress_mpa": 11.682963987331327,
+        "arm_stress_at_y_mm": 13.36979891199332,
+        "saddle_stress_mpa": 5.605937954922487,
+        "arm_sag_mm": 0.02033861876003737,
+        "saddle_rotation_sag_mm": 0.015983953855878395,
+        "sag_mm": 0.07215647294564469,
+        "foam_bearing_mpa": 0.14960030123608412,
+        "sizing_iterations": 0.0,
+        "disc_r_mm": 12.0,
+        "underside_step_mm": 0.01212113268029924,
+        "slot_columns_tested": 3804.0,
+        "design_variant": 0.0,
+        "design_variant_params": {
+          "chord_mm": 11.945072,
+          "saddle_h_mm": 3.0
+        },
+        "part_g_each": 2.1402312433250787,
+        "foam_removed_g_each": 0.10994128270736409,
+        "net_g_each": 2.0302899606177145
+      },
+      "design": {
+        "chord_mm": 11.945072,
+        "t_mm": 2.350552,
+        "taper": 1.023888,
+        "fillet_mm": 3.417301,
+        "saddle_h_mm": 3.0,
+        "disc_r_mm": 12.0,
+        "disc_recess_mm": 1.0,
+        "hubcap": true,
+        "material_g_cm3": 1.04
+      }
+    },
+    "support_mode": {
+      "front": "engine",
+      "rear": "engine"
+    },
+    "hubcap_stls": {
+      "front": "/tmp/car/evo/parts/hubcap_front.stl",
+      "rear": "/tmp/car/evo/parts/hubcap_rear.stl"
+    },
+    "front_support_field": {
+      "mode": "engine (u = 0)",
+      "anchors": {
+        "wing": [
+          [
+            22.38,
+            8.24,
+            6.69
+          ],
+          [
+            26.46,
+            8.0,
+            8.69
+          ],
+          [
+            16.02,
+            9.47,
+            8.64
+          ],
+          [
+            16.67,
+            10.23,
+            8.9
+          ],
+          [
+            19.73,
+            10.91,
+            6.68
+          ],
+          [
+            33.39,
+            9.48,
+            8.14
+          ],
+          [
+            15.59,
+            9.79,
+            8.31
+          ],
+          [
+            26.95,
+            8.36,
+            7.06
+          ],
+          [
+            22.03,
+            8.78,
+            9.32
+          ],
+          [
+            27.32,
+            8.0,
+            7.16
+          ],
+          [
+            26.29,
+            8.4,
+            6.99
+          ],
+          [
+            28.79,
+            9.59,
+            8.72
+          ],
+          [
+            16.28,
+            9.35,
+            7.24
+          ],
+          [
+            19.67,
+            10.5,
+            6.68
+          ],
+          [
+            23.29,
+            10.56,
+            9.26
+          ],
+          [
+            20.12,
+            8.0,
+            7.68
+          ],
+          [
+            31.65,
+            8.65,
+            7.53
+          ],
+          [
+            24.23,
+            9.63,
+            6.8
+          ],
+          [
+            19.72,
+            10.7,
+            9.32
+          ],
+          [
+            23.24,
+            10.71,
+            6.73
+          ],
+          [
+            20.83,
+            8.0,
+            8.68
+          ],
+          [
+            19.11,
+            9.94,
+            6.71
+          ],
+          [
+            22.31,
+            11.11,
+            6.69
+          ],
+          [
+            16.87,
+            10.71,
+            8.96
+          ],
+          [
+            31.55,
+            8.0,
+            7.66
+          ],
+          [
+            24.43,
+            8.0,
+            8.0
+          ],
+          [
+            27.92,
+            8.46,
+            8.83
+          ],
+          [
+            16.31,
+            8.0,
+            7.42
+          ],
+          [
+            18.04,
+            10.2,
+            9.18
+          ],
+          [
+            17.42,
+            8.0,
+            7.51
+          ],
+          [
+            20.75,
+            8.0,
+            6.85
+          ],
+          [
+            24.12,
+            8.0,
+            8.23
+          ],
+          [
+            32.16,
+            8.43,
+            8.49
+          ],
+          [
+            15.48,
+            9.55,
+            7.89
+          ],
+          [
+            18.62,
+            9.17,
+            9.25
+          ],
+          [
+            22.24,
+            8.41,
+            9.32
+          ],
+          [
+            29.24,
+            8.4,
+            7.34
+          ],
+          [
+            15.75,
+            9.1,
+            8.47
+          ],
+          [
+            23.33,
+            9.03,
+            9.26
+          ],
+          [
+            17.1,
+            8.78,
+            6.99
+          ],
+          [
+            29.38,
+            8.21,
+            7.36
+          ],
+          [
+            27.93,
+            9.39,
+            8.83
+          ],
+          [
+            22.18,
+            8.0,
+            6.88
+          ],
+          [
+            29.95,
+            10.43,
+            8.56
+          ],
+          [
+            25.56,
+            9.02,
+            6.91
+          ],
+          [
+            23.82,
+            8.05,
+            9.23
+          ],
+          [
+            15.8,
+            11.16,
+            7.49
+          ],
+          [
+            31.99,
+            10.21,
+            8.48
+          ]
+        ],
+        "land": [
+          [
+            19.36,
+            2.01,
+            6.94
+          ],
+          [
+            29.81,
+            7.42,
+            3.14
+          ],
+          [
+            21.34,
+            0.0,
+            12.67
+          ],
+          [
+            27.04,
+            5.8,
+            3.12
+          ],
+          [
+            16.01,
+            9.49,
+            16.43
+          ],
+          [
+            34.6,
+            0.0,
+            12.66
+          ],
+          [
+            24.66,
+            7.56,
+            5.04
+          ],
+          [
+            26.42,
+            0.0,
+            20.5
+          ],
+          [
+            35.39,
+            6.16,
+            2.71
+          ],
+          [
+            30.77,
+            9.19,
+            4.47
+          ],
+          [
+            23.79,
+            11.16,
+            11.95
+          ],
+          [
+            19.02,
+            0.0,
+            7.77
+          ],
+          [
+            28.4,
+            0.0,
+            17.8
+          ],
+          [
+            36.07,
+            9.94,
+            8.88
+          ],
+          [
+            24.13,
+            0.0,
+            19.21
+          ],
+          [
+            20.54,
+            8.2,
+            22.66
+          ],
+          [
+            36.27,
+            10.32,
+            17.12
+          ],
+          [
+            26.74,
+            7.19,
+            3.86
+          ],
+          [
+            29.54,
+            0.0,
+            21.43
+          ],
+          [
+            34.16,
+            0.39,
+            7.5
+          ],
+          [
+            21.02,
+            9.66,
+            21.58
+          ],
+          [
+            33.31,
+            0.03,
+            7.5
+          ],
+          [
+            35.18,
+            1.92,
+            3.52
+          ],
+          [
+            31.87,
+            4.82,
+            2.46
+          ],
+          [
+            25.95,
+            0.0,
+            21.01
+          ],
+          [
+            32.79,
+            0.0,
+            12.08
+          ],
+          [
+            22.53,
+            0.0,
+            14.15
+          ],
+          [
+            36.8,
+            6.75,
+            3.1
+          ],
+          [
+            33.12,
+            11.02,
+            22.25
+          ],
+          [
+            15.16,
+            8.14,
+            11.05
+          ],
+          [
+            16.19,
+            0.0,
+            11.09
+          ],
+          [
+            35.93,
+            10.5,
+            19.0
+          ],
+          [
+            29.02,
+            0.0,
+            9.57
+          ],
+          [
+            31.23,
+            6.36,
+            2.61
+          ],
+          [
+            29.16,
+            0.0,
+            20.57
+          ],
+          [
+            24.51,
+            4.84,
+            4.28
+          ],
+          [
+            32.89,
+            0.0,
+            22.17
+          ],
+          [
+            31.4,
+            0.0,
+            21.38
+          ],
+          [
+            22.43,
+            0.0,
+            16.46
+          ],
+          [
+            36.59,
+            9.03,
+            5.79
+          ],
+          [
+            34.24,
+            0.0,
+            21.35
+          ],
+          [
+            32.02,
+            0.0,
+            14.64
+          ],
+          [
+            14.43,
+            6.91,
+            19.57
+          ],
+          [
+            29.86,
+            0.0,
+            11.85
+          ],
+          [
+            14.75,
+            1.07,
+            9.24
+          ],
+          [
+            36.96,
+            0.0,
+            23.52
+          ],
+          [
+            26.2,
+            10.98,
+            8.38
+          ],
+          [
+            15.09,
+            4.36,
+            21.04
+          ]
+        ]
+      }
+    },
+    "front_wing_engine": {
+      "design": {
+        "pieces": 2,
+        "chord_mm": 17.933724,
+        "te_gap_mm": 5.9999993,
+        "z_mm": 8.0000025,
+        "tip_y_mm": 36.5,
+        "root_y_mm": 7.9999945,
+        "support": {
+          "aim_out_deg": 39.230705,
+          "aim_fwd_deg": -12.635419,
+          "leave": 0.764091,
+          "arrive": 0.681268,
+          "chord_mm": 13.422383,
+          "thick_mm": 2.883056,
+          "flare": 1.714739,
+          "round": 2.516395,
+          "mid_x": 0.213111,
+          "mid_y": 0.037517,
+          "mid_z": -0.27249,
+          "swell": 1.570976
+        }
+      },
+      "x_le_root_mm": 15.466276699999998,
+      "front_x_mm": 15.466276699999998,
+      "te_gap_used_mm": 5.9999993,
+      "z_mm": 8.0000025,
+      "nose_cut_y_mm": 11.420945209201813,
+      "nose_cut_min_y_mm": 6.75,
+      "nose_half_width_mm": 11.897634295083618,
+      "tip_y_mm": 37.020945209201805,
+      "held_by_nose": true,
+      "root_in_nose": true,
+      "struts": [],
+      "pylon_y_placed_mm": [],
+      "supported": true,
+      "fw_t87_inputs": {
+        "nose_bounds": [
+          [
+            6.0,
+            0.0,
+            2.39
+          ],
+          [
+            47.25,
+            11.91,
+            24.5
+          ]
+        ],
+        "nose_mm3": 5383.0,
+        "wing_bounds": [
+          [
+            15.47,
+            8.0,
+            6.66
+          ],
+          [
+            33.4,
+            37.02,
+            9.34
+          ]
+        ],
+        "wing_mm3": 992.3,
+        "nose_faces": 7174
+      },
+      "fw_nose_clear_mm": 5.1133715474692565,
+      "fw_nose_worst": [
+        5.1133715474692565,
+        [
+          15.79636965057364,
+          13.531125564167564,
+          8.508011968119751
+        ],
+        [
+          17.645981446022027,
+          9.375617897849205,
+          10.844090054095407
+        ]
+      ],
+      "fw_body_worst": [
+        5.918946875266678,
+        [
+          33.389207431665575,
+          10.426219908240508,
+          7.959289327933481
+        ],
+        [
+          39.25,
+          9.618152593587078,
+          8.138369751693135
+        ]
+      ]
+    },
+    "nose_split": {
+      "version": 1,
+      "ref_a_mm": 39.4,
+      "x_cut_mm": 39.25,
+      "foam_len_mm": 0.14999999999999858,
+      "x_field_front_mm": 34.25,
+      "block_front_mm": 34.09910583496094,
+      "skin_mm": 0.0,
+      "decided_by": "thin",
+      "limits_mm": {
+        "block": 35.10000000000002,
+        "thin": 39.25,
+        "overhang": -0.4000000000000014,
+        "attachment": 34.60000152587891,
+        "block_referee": 34.59910583496094
+      },
+      "attachment": {
+        "x_mm": 33.400001525878906,
+        "by": {
+          "wing": 33.400001525878906
+        },
+        "load_at_mm": [
+          24.4331387,
+          8.0000025
+        ],
+        "held_by_nose": true,
+        "root_in_nose": true,
+        "struts": 0
+      },
+      "bond": {
+        "sigma_mpa": 0.08812752818918457,
+        "tau_mpa": 0.015086400949919913,
+        "util_mpa": 0.10321392913910449,
+        "area_mm2": 378.9375,
+        "lever_mm": 14.8168613,
+        "load_n": [
+          2.0,
+          1.0,
+          -4.0
+        ],
+        "abs_sigma_mpa": 0.08812752818918457
+      },
+      "tenon": {
+        "x0": 39.25,
+        "x1": 47.25,
+        "hw": 4.0,
+        "z0": 1.625,
+        "z1": 13.5
+      },
+      "tenon_walls_mm": {
+        "top_mm": 10.75,
+        "side_mm": 5.75,
+        "height_mm": 10.25
+      },
+      "foam_nose_drawn_cm3": 0.094734375,
+      "block_front_design_mm": 34.10000000000002,
+      "foam_g": 0.008022634767396532,
+      "foam_com_mm": [
+        39.325021023755724,
+        0.0,
+        15.610495764298546
+      ],
+      "printed_g": 2.8286936045746742,
+      "printed_com_mm": [
+        29.15840402818472,
+        0.0,
+        14.047361532920773
+      ]
+    },
+    "rear_support_field": {
+      "mode": "engine (u = 0)",
+      "anchors": {
+        "wing": [
+          [
+            232.47,
+            25.13,
+            62.03
+          ],
+          [
+            223.74,
+            25.19,
+            61.96
+          ]
+        ],
+        "land": [
+          [
+            240.0,
+            5.53,
+            43.25
+          ],
+          [
+            216.87,
+            5.46,
+            43.31
+          ],
+          [
+            221.19,
+            2.77,
+            22.34
+          ],
+          [
+            221.86,
+            3.77,
+            22.73
+          ],
+          [
+            241.9,
+            5.22,
+            23.55
+          ],
+          [
+            236.3,
+            7.95,
+            42.22
+          ],
+          [
+            229.85,
+            3.61,
+            22.66
+          ],
+          [
+            215.47,
+            13.77,
+            35.54
+          ],
+          [
+            232.9,
+            3.58,
+            44.36
+          ],
+          [
+            237.71,
+            12.45,
+            37.95
+          ],
+          [
+            247.46,
+            8.58,
+            27.98
+          ],
+          [
+            232.78,
+            5.66,
+            43.15
+          ],
+          [
+            220.2,
+            12.58,
+            37.8
+          ],
+          [
+            231.05,
+            6.58,
+            24.73
+          ],
+          [
+            234.74,
+            5.68,
+            43.15
+          ],
+          [
+            226.71,
+            3.57,
+            22.64
+          ],
+          [
+            214.78,
+            8.6,
+            28.04
+          ],
+          [
+            215.34,
+            10.69,
+            39.72
+          ],
+          [
+            214.78,
+            13.02,
+            37.05
+          ],
+          [
+            219.93,
+            10.13,
+            40.32
+          ],
+          [
+            229.81,
+            10.24,
+            40.2
+          ],
+          [
+            243.07,
+            4.0,
+            44.09
+          ],
+          [
+            247.09,
+            3.65,
+            22.67
+          ],
+          [
+            242.48,
+            7.81,
+            26.34
+          ],
+          [
+            223.49,
+            4.95,
+            23.37
+          ],
+          [
+            213.33,
+            11.79,
+            38.45
+          ],
+          [
+            223.28,
+            3.45,
+            44.48
+          ],
+          [
+            237.25,
+            13.82,
+            35.75
+          ],
+          [
+            247.66,
+            8.86,
+            41.69
+          ],
+          [
+            224.51,
+            13.72,
+            36.05
+          ],
+          [
+            241.04,
+            7.88,
+            42.29
+          ],
+          [
+            244.93,
+            11.26,
+            39.14
+          ],
+          [
+            240.65,
+            13.22,
+            36.98
+          ],
+          [
+            229.23,
+            10.75,
+            39.66
+          ],
+          [
+            217.48,
+            3.73,
+            22.71
+          ],
+          [
+            248.5,
+            2.51,
+            45.62
+          ],
+          [
+            214.65,
+            4.41,
+            23.05
+          ],
+          [
+            227.68,
+            10.31,
+            40.13
+          ],
+          [
+            211.51,
+            10.71,
+            39.56
+          ],
+          [
+            211.76,
+            3.12,
+            22.46
+          ],
+          [
+            232.13,
+            8.32,
+            27.34
+          ],
+          [
+            230.61,
+            7.69,
+            26.15
+          ],
+          [
+            247.25,
+            7.45,
+            42.57
+          ],
+          [
+            210.76,
+            11.51,
+            38.0
+          ],
+          [
+            222.22,
+            12.0,
+            38.41
+          ],
+          [
+            234.32,
+            13.38,
+            36.73
+          ],
+          [
+            220.95,
+            6.83,
+            24.99
+          ],
+          [
+            236.13,
+            3.92,
+            22.79
+          ]
+        ]
+      }
+    },
+    "rear_wing_engine": {
+      "design": {
+        "chord_mm": 15.3,
+        "t_mm": 2.3,
+        "half_span_mm": 25.5,
+        "x_le_mm": 3.5,
+        "lift_mm": 0.0,
+        "camber": 0.0,
+        "camber_pos": 0.4,
+        "rise_mm": 10.536618,
+        "rise_p": 2.193956,
+        "sweep_mm": 8.25821,
+        "sweep_p": 1.56375,
+        "tip_chord_ratio": 0.702238,
+        "tip_t_ratio": 1.0,
+        "support": {
+          "aim_out_deg": 30.371713,
+          "aim_fwd_deg": 7.684689,
+          "leave": 0.304896,
+          "arrive": 0.355898,
+          "chord_mm": 7.6739,
+          "thick_mm": 4.036501,
+          "flare": 1.677508,
+          "round": 2.736662,
+          "mid_x": 0.513132,
+          "mid_y": 0.09615,
+          "mid_z": 0.285342,
+          "swell": 0.966148,
+          "root": 0.45637
+        }
+      },
+      "x_aft_max_mm": 249.1,
+      "half_span_mm": 25.6,
+      "chord_mm": 15.3,
+      "t_mm": 2.295,
+      "x_le_mm": 212.9,
+      "shape": {
+        "camber": 0.0,
+        "camber_pos": 0.4,
+        "rise_mm": 9.748496967285169,
+        "rise_p": 2.193956,
+        "sweep_mm": 8.25821,
+        "sweep_p": 1.56375
+      },
+      "tip_chord_mm": 15.3,
+      "tip_t_mm": 2.295,
+      "rise_cut_for_T9.4.3_mm": 0.788,
+      "z_chord_mm": 53.5556640625,
+      "lift_used_mm": 0.0,
+      "attempts": [
+        {
+          "root": 1.0,
+          "stress_mpa": 1.33,
+          "leaned_back": 0.71,
+          "refused_by": {
+            "back_into_span": 1,
+            "T9.6_clear_of_own_wing": 2
+          }
+        }
+      ],
+      "roots_tried": [
+        1.0
+      ],
+      "struts": [
+        {
+          "y_mm": 25.6,
+          "width_mm": 0.0,
+          "plate_mm": 1.05,
+          "root": 1.0,
+          "stress_mpa": 1.33,
+          "chord_mm": 7.67,
+          "thick_mm": 4.04,
+          "leaned_back": 0.71,
+          "foot_mm": [
+            228.84,
+            8.85,
+            41.59
+          ],
+          "aim_used": [
+            17.4,
+            4.4
+          ],
+          "share": 0.57,
+          "refused_by": {
+            "back_into_span": 1,
+            "T9.6_clear_of_own_wing": 2
+          }
+        }
+      ],
+      "supported": true
+    },
+    "rear_wing_slot_mm3": 0.0,
+    "tethers": [
+      {
+        "id_mm": 4.5,
+        "od_mm": 8.0,
+        "x_mm": 50.4,
+        "bottom_mm": 2.0
+      },
+      {
+        "id_mm": 4.5,
+        "od_mm": 8.0,
+        "x_mm": 198.4,
+        "bottom_mm": 2.0
+      }
+    ],
+    "support_mass_g_each": [
+      2.434746208756174,
+      2.0302899606177145
+    ]
+  }
+}
