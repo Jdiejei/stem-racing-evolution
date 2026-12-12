@@ -20,7 +20,7 @@ Living test ledger covering every verification stage from the repaired geometry 
 | **Phase C** | End-to-end driver smoke tests (`bo`, `evo + BO-4`, `adjx1` + `loop`) | **DONE — 100% PASS** (`$0.00` GCP, `0` errors / `0` OOMs across 96 builds + 74 `2.12 M` scores + 4 adjoints; `BG_DIV_HOSTED_COARSE = 10.0` locked; see [`RESULTS_PHASE_C_AND_TEST_R.md`](RESULTS_PHASE_C_AND_TEST_R.md)) | Complete |
 | **Stage 1 (Test R)** | Best 3D body representation (`surfaces` vs. `levelset`, `Q2` + `Q18`) | **DONE — `levelset` WINS (`-7.43 SE`)** (`claude/stage1-test-r @ d434dcd0`, 164 CFD jobs, `confirm_R` `48281584120` 30/30 GREEN: `L0094` `0.75222 s` beats `S0081` `0.75496 s` by `-2.734 ± 0.368 ms` across 4/4 frames and `REF_team` by `-35.54 ms`; see [`RESULTS_PHASE_C_AND_TEST_R.md`](RESULTS_PHASE_C_AND_TEST_R.md)) | Complete (`surfaces` retired) |
 | **Stage 2 (Test L)** | Best BO placement or retire BO (`BO-0` vs. `BO-2/3/4`, `DECISIONS B8` / `Q3`) — **`levelset` only** | **READY TO LAUNCH (Owner locked Option A + Hybrid)** | Standing by for explicit launch go-ahead |
-| **Stage 3 (Hybrid Verification & Bake-off)** | Adjoint proposal gate (`G3`: 100k vs. 2M unlayered) → `R5` level-set `loop.py` support + plumbing smokes (`B/D/polish/loop`) → `A` vs. `B` vs. `D` (vs. `C` if warranted) bake-off (`Q1`) on **`levelset` only** *(Arch E / GEK permanently dropped)* | Pending Stage 2 + `G3` | Requires explicit owner approval per layer |
+| **Stage 3 (Hybrid Verification & Bake-off)** | Adjoint proposal gate (`G3`: free GH `50–113 k` coarse unlayered `upwind` only — `~2 M` GCP adjoints CLOSED by `Z39`; `OS0` `fd_check` failed `Z40–Z41`) → `R5` level-set `loop.py` support + plumbing smokes (`B/D/polish/loop`) → `A` vs. `B` vs. `D` (vs. `C` if warranted) bake-off (`Q1`) on **`levelset` only** *(Arch E / GEK permanently dropped)* | Pending Stage 2 + `G3` | Requires explicit owner approval per layer |
 | **Stage 4 (Production & Finalist)** | Full campaign on winning method (`levelset` + Test L winner + Stage 3 winner) → final polish → CNC + 3D-print manufacturing verification | Pending Stage 3 | Requires explicit owner approval |
 
 ---
@@ -100,15 +100,15 @@ Verified all optimisation drivers end-to-end on real `2.12 M`-cell OpenFOAM CFD 
 
 ## Stage 3 — Verifying the Full Hybrid Algorithm (Adjoint Proposal Gate + Architecture Bake-Off)
 
-*Applies assuming unlayered DAFoam adjoint (`100 k` free GitHub and/or `2 M` unlayered GCP) converges cleanly (`DECISIONS Z36–Z37`; note layered-mesh steady adjoint is closed by `Z36`).*
+*Applies assuming free GitHub coarse unlayered `upwind` DAFoam (`~50–113 k`, `BG_DIV_HOSTED_COARSE = 10.0`) passes `G3` on organic `levelset` shapes (`DECISIONS Z36–Z41`: wall-resolved layered steady adjoints are closed by `Z36`, `~1.74–2.12 M` GCP Krylov adjoints are permanently closed by `Z39`, and `OS0` 113 k `fd_check` failed both raw and spike-clipped in `Z40–Z41`).*
 
 ### Layer 3.1 — Adjoint Proposal Gate & Single-Step Mechanics (Before Any Full Bake-Off)
 *(Can run in parallel with Test R / Test L — does not need them first.)*
 
-1. **Gate `G3` — Multi-Shape Convergence & Proposal Validation (`org_adj` + `org_p1` / `Z37` `fd_check`):**
-   - **Convergence check:** Run unlayered `upwind` DAFoam on 6 diverse organic shapes (`team`, `OS0`, `OS1`, `OL0`, `OL1`, `OL4`) — diagnose and resolve the `linear_block_gs.py` error seen on `OS1`/`OL1`/`OL4` in `47619399672` (`OS0` already converged in 2,730 iters, `3.37e-8`).
-   - **100k vs. 2M proposal check (`fd_check` / `org_p1`):** On converged shapes, build `base`, `±h` along `δ` (`h = 0.5 mm` RMS), and `2` random directions, and score ALL of them on the untouched **`2.12 M` layered `linearUpwind` production judge**.
-   - **Pass bar (`ARCHITECTURES.md §1`):** `≥ 5 of 6` organic shapes converge AND along-gradient beats against-gradient by **`≥ 3 SE`** on `≥ 4 of 6`. Compares free 100k GitHub vs. 2M unlayered GCP proposals to choose the cost-effective gradient source.
+1. **Gate `G3` — Multi-Shape Convergence & Proposal Validation (`org_adj` + `org_p1` / `Z37–Z41` `fd_check`):**
+   - **Convergence check:** Run free GitHub coarse unlayered `upwind` DAFoam (`~50–113 k`, `BG_DIV_HOSTED_COARSE = 10.0`) on 6 diverse `levelset`/organic shapes (note `~2 M` GCP adjoints are permanently closed by `Z39`).
+   - **Proposal check (`fd_check` / `org_p1`):** On converged shapes, build `base`, `±h` along `δ` (`h = 0.5 mm` RMS), and `2` random directions, and score ALL of them on the untouched **`2.12 M` layered `linearUpwind` production judge** (addressing `OS0`'s wrong-sign `fd_check` failures in `Z40–Z41`).
+   - **Pass bar (`ARCHITECTURES.md §1`):** `≥ 5 of 6` organic shapes converge AND along-gradient beats against-gradient by **`≥ 3 SE`** on `≥ 4 of 6`.
    - **Fork:** If `G3` fails (unlayered proposals do not reliably improve real `2.12 M` race time on organic shapes), stop adjoint architectures here and finalise on **pure Evolution (Test R winner + Test L winner)**.
 2. **Real-DAFoam Gradient Map Verification (`R8`):**
    - Run `grad.py`, `genome_grad.py`, and `wing_grad.py` on real organic DAFoam output (previously only verified on exact synthetic tests); inspect `grad.json`, `grad_metric.npz`, and held-surface shares.
