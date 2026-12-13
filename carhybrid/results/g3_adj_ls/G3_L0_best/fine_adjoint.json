@@ -1,0 +1,87 @@
+{
+ "name": "G3_L0_best",
+ "state_kind": "coarse",
+ "cells": 51018,
+ "y_plus_max": null,
+ "pipeline_drag_mN": 288.10183537583487,
+ "pipeline_drag_se_mN": 0.0007348004049852274,
+ "pipeline_lift_mN": 95.48288018933101,
+ "dafoam_D_mN": 288.13316250853416,
+ "dafoam_L_mN": 95.46439205260212,
+ "F1_dafoam_vs_pipeline_drag": 0.00010873631769281467,
+ "F1_pass": true,
+ "lift_dafoam_vs_pipeline": -0.00019362776544062932,
+ "F2_span_mN": 0.0044315010201216865,
+ "F2_pass": true,
+ "F3_gmres_converged": {
+  "D": false,
+  "L": false
+ },
+ "F3_pass": false,
+ "F3_lift_converged": false,
+ "lift_dropped": null,
+ "gmres": {
+  "D": {
+   "seconds": 3346.3,
+   "error": "AnalysisError('Adjoint solution failed!')",
+   "iterations": 6000,
+   "reason": -3,
+   "residual_norm": 0.01399622335220825,
+   "converged": false,
+   "gradient_kept_unconverged": true
+  },
+  "L": {
+   "seconds": 2160.5,
+   "error": "AnalysisError('Adjoint solution failed!')",
+   "iterations": 6000,
+   "reason": -3,
+   "residual_norm": 0.01727952588268856,
+   "converged": false,
+   "gradient_kept_unconverged": true
+  }
+ },
+ "gradients": [
+  "D",
+  "L"
+ ],
+ "primal_only": false,
+ "grad_json": true,
+ "norm_dT_du_s": null,
+ "resources": {
+  "cells": 51018,
+  "ranks": 4,
+  "score_ranks": 4,
+  "adjoint_states": 474654,
+  "peak_GB_whole_machine": 10.77,
+  "peak_GB_score": 1.61,
+  "peak_GB_dafoam": 10.77,
+  "baseline_GB": 1.11,
+  "kB_per_cell_dafoam_peak": 221.4,
+  "estimate_GB_at_150kB_per_cell": 7.7,
+  "gmres_restart": 200,
+  "estimate_GB_krylov_basis": 0.76,
+  "wall_s": {
+   "build": 0,
+   "score": 352,
+   "steady": 0,
+   "make_case": 0,
+   "dafoam": 5662,
+   "grad": 27
+  },
+  "score_wall_s": 351.8,
+  "dafoam_primal_s": 35.65352749824524,
+  "dafoam_adjoint_s": 5520.087944507599,
+  "dafoam_adjoint_s_per_function": {
+   "D": 3353.9123663902283,
+   "L": 2166.172282934189
+  },
+  "job_wall_s": 6041,
+  "host_cores": 4,
+  "host_mem_GB": 15.6,
+  "host_swap_GB": 13.0,
+  "runner": "GitHub Actions 1000009946",
+  "runner_environment": "github-hosted",
+  "memory_samples": 604,
+  "sample_interval_s": 10
+ }
+}

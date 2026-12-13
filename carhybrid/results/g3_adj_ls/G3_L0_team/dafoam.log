@@ -1,0 +1,247 @@
+=== head
+Unable to find image 'dafoam/opt-packages:v5.1.1' locally
+v5.1.1: Pulling from dafoam/opt-packages
+0dddc6e7772c: Pulling fs layer
+0dddc6e7772c: Verifying Checksum
+0dddc6e7772c: Download complete
+0dddc6e7772c: Pull complete
+Digest: sha256:dcd6e4d7b4643be2b97e5857b4315c36bd80e6ed1db30f4c18d7d30bd9fbbac1
+Status: Downloaded newer image for dafoam/opt-packages:v5.1.1
+ 
+-------------------------------------------------------------------------------
+|                               DAFoam v5.1.1                                 |
+-------------------------------------------------------------------------------
+ 
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2506                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _615aae61d7-20250627 OPENFOAM=2506 version=v2506
+Arch   : "LSB;label=32;scalar=64"
+Exec   : decomposePar
+Date   : Dec 13 2026
+Time   : 06:53:07
+Host   : 29bd659ff099
+PID    : 328
+I/O    : uncollated
+Case   : /home/dafoamuser/case
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+
+
+Decomposing mesh
+=== key lines
+215:Global Adjoint States: 470139
+221:maxSkewness: 1000
+222:maxAspectRatio: 1000000
+223:maxIncorrectlyOrientedFaces: 0
+287:Global Adjoint States: 470139
+293:maxSkewness: 1000
+294:maxAspectRatio: 1000000
+295:maxIncorrectlyOrientedFaces: 0
+549:        maxAspectRatio  1000000;
+551:        maxSkewness     1000;
+552:        maxIncorrectlyOrientedFaces 0;
+631:    Max aspect ratio = 6.135803377971419 OK.
+634:    Mesh non-orthogonality Max: 60.90549831436833 average: 8.818706541379928
+635:    Non-orthogonality check OK.
+637:    Max skewness = 4.413216137937683 OK.
+640:Mesh OK.
+670:ExecutionTime = 5.36 s  ClockTime = 5 s
+1380:ExecutionTime = 12.27 s  ClockTime = 13 s
+2097:ExecutionTime = 18.8 s  ClockTime = 19 s
+2814:ExecutionTime = 25.33 s  ClockTime = 26 s
+2834:Total Residual Norm2: 8017372.169844117
+2837:DAFOAM primal D_half = 0.274007 N  L_half = 0.112604 N  (28 s)
+2846:AllNonZeros: 69003498
+2924:Ncolors: 2192
+2929:Calculating dRdW Coloring... Completed! 709.1900000000001 s
+2974:Main iteration 0 KSP Residual norm 3.608027195458e-02 882.94 s. 
+2975:Main iteration 100 KSP Residual norm 9.808157411394e-03 909.02 s. 
+2976:Main iteration 200 KSP Residual norm 5.680023778537e-04 940.80 s. 
+2977:Main iteration 300 KSP Residual norm 4.940669218728e-04 966.61 s. 
+2978:Main iteration 400 KSP Residual norm 5.116580611186e-05 998.26 s. 
+2979:Main iteration 500 KSP Residual norm 2.241539928064e-05 1023.47 s. 
+2980:Main iteration 600 KSP Residual norm 1.831020695308e-06 1054.89 s. 
+2981:Main iteration 700 KSP Residual norm 1.698935844079e-06 1080.45 s. 
+2982:Main iteration 800 KSP Residual norm 1.036003359966e-07 1112.11 s. 
+2983:Main iteration 900 KSP Residual norm 3.867838241971e-08 1137.28 s. 
+2984:Main iteration 907 KSP Residual norm 3.571838265396e-08 1139.35 s 
+2985:**Completed**! Total iterations: 907. PetscConvergedReason: 2. 1139.35 s
+2986:Residual tolerance satisfied, solution finished!
+2988:DAFOAM adjoint D: {"seconds": 1135.6, "error": null, "iterations": 907, "reason": 2, "residual_norm": 3.57183826539603e-08, "converged": true, "gradient_kept_unconverged": false} (1141 s)
+2993:Main iteration 0 KSP Residual norm 9.329159339586e-02 1144.51 s. 
+2994:Main iteration 100 KSP Residual norm 1.292977077017e-02 1170.76 s. 
+2995:Main iteration 200 KSP Residual norm 9.990852040900e-04 1202.75 s. 
+2996:Main iteration 300 KSP Residual norm 6.612120943740e-04 1228.95 s. 
+2997:Main iteration 400 KSP Residual norm 2.240419513926e-05 1260.66 s. 
+2998:Main iteration 500 KSP Residual norm 1.872120674394e-05 1286.98 s. 
+2999:Main iteration 600 KSP Residual norm 1.753213157905e-06 1319.51 s. 
+3000:Main iteration 700 KSP Residual norm 6.166082132720e-07 1345.66 s. 
+3001:Main iteration 800 KSP Residual norm 1.279263232162e-07 1377.34 s. 
+3002:Main iteration 900 KSP Residual norm 9.826921189698e-08 1403.04 s. 
+3003:Main iteration 921 KSP Residual norm 9.313105637172e-08 1409.23 s 
+3004:**Completed**! Total iterations: 921. PetscConvergedReason: 2. 1409.23 s
+3005:Residual tolerance satisfied, solution finished!
+3007:DAFOAM adjoint L: {"seconds": 271.9, "error": null, "iterations": 921, "reason": 2, "residual_norm": 9.313105637172429e-08, "converged": true, "gradient_kept_unconverged": false} (276 s)
+3008:DAFOAM adjoint done: 1863 surface points, gradients ['D', 'L'], 1417 s
+=== tail
+number of uncolored: 131970 4
+ColorSweep: 700   194.32 s
+number of uncolored: 95757 4
+ColorSweep: 800   212.81 s
+number of uncolored: 63740 4
+ColorSweep: 900   231.17 s
+number of uncolored: 40972 4
+ColorSweep: 1000   249.39 s
+number of uncolored: 24283 4
+ColorSweep: 1100   267.92 s
+number of uncolored: 12578 3
+ColorSweep: 1200   286.26 s
+number of uncolored: 4778 2
+ColorSweep: 1300   304.51 s
+number of uncolored: 581 1
+ColorSweep: 1346   313.16 s
+number of uncolored: 0 0
+Global ColorSweep: 0   318.77 s
+Number of Uncolored: 39859 4
+Global ColorSweep: 100   337.03 s
+Number of Uncolored: 37403 4
+Global ColorSweep: 200   354.61 s
+Number of Uncolored: 35253 4
+Global ColorSweep: 300   372.49 s
+Number of Uncolored: 33277 4
+Global ColorSweep: 400   390.2 s
+Number of Uncolored: 31408 4
+Global ColorSweep: 500   407.84 s
+Number of Uncolored: 30067 4
+Global ColorSweep: 600   425.64 s
+Number of Uncolored: 28564 4
+Global ColorSweep: 700   443.54 s
+Number of Uncolored: 26971 4
+Global ColorSweep: 800   461.46 s
+Number of Uncolored: 25136 4
+Global ColorSweep: 900   478.99 s
+Number of Uncolored: 23112 4
+Global ColorSweep: 1000   496.92 s
+Number of Uncolored: 20982 4
+Global ColorSweep: 1100   514.47 s
+Number of Uncolored: 18814 4
+Global ColorSweep: 1200   532.05 s
+Number of Uncolored: 16397 4
+Global ColorSweep: 1300   550.16 s
+Number of Uncolored: 13843 4
+Global ColorSweep: 1400   568.3099999999999 s
+Number of Uncolored: 11428 4
+Global ColorSweep: 1500   586.28 s
+Number of Uncolored: 9050 4
+Global ColorSweep: 1600   603.92 s
+Number of Uncolored: 7207 4
+Global ColorSweep: 1700   621.62 s
+Number of Uncolored: 5473 4
+Global ColorSweep: 1800   639.24 s
+Number of Uncolored: 3876 4
+Global ColorSweep: 1900   657.01 s
+Number of Uncolored: 2506 4
+Global ColorSweep: 2000   674.6900000000001 s
+Number of Uncolored: 1347 4
+Global ColorSweep: 2100   692.15 s
+Number of Uncolored: 508 4
+Global ColorSweep: 2191   708.05 s
+Number of Uncolored: 0 0
+Ncolors: 2192
+Validating Coloring...
+No Conflicting Colors Found!
+ nJacConColors: 2192
+Writing Colors to dRdWColoring_4
+Calculating dRdW Coloring... Completed! 709.1900000000001 s
+Moving time 300 to 0.0001
+Driver total derivatives for iteration: 1
+---------------------------------------------
+Computing dRdWTPC 709.22 s
+Initializing dRdWCon. 709.22 s
+dRdWCon Created. 715.01 s
+Reading Coloring dRdWColoring_4
+Validating Coloring...
+No Conflicting Colors Found!
+Partial derivative matrix created. 715.1799999999999 s
+dRdWTPC: 0 of 2192, ExecutionTime: 715.27 s
+dRdWTPC: 100 of 2192, ExecutionTime: 723.1 s
+dRdWTPC: 200 of 2192, ExecutionTime: 730.73 s
+dRdWTPC: 300 of 2192, ExecutionTime: 738.14 s
+dRdWTPC: 400 of 2192, ExecutionTime: 745.75 s
+dRdWTPC: 500 of 2192, ExecutionTime: 753.46 s
+dRdWTPC: 600 of 2192, ExecutionTime: 761.17 s
+dRdWTPC: 700 of 2192, ExecutionTime: 768.62 s
+dRdWTPC: 800 of 2192, ExecutionTime: 776.21 s
+dRdWTPC: 900 of 2192, ExecutionTime: 783.6799999999999 s
+dRdWTPC: 1000 of 2192, ExecutionTime: 791.28 s
+dRdWTPC: 1100 of 2192, ExecutionTime: 798.79 s
+dRdWTPC: 1200 of 2192, ExecutionTime: 806.34 s
+dRdWTPC: 1300 of 2192, ExecutionTime: 813.77 s
+dRdWTPC: 1400 of 2192, ExecutionTime: 821.42 s
+dRdWTPC: 1500 of 2192, ExecutionTime: 829.15 s
+dRdWTPC: 1600 of 2192, ExecutionTime: 836.86 s
+dRdWTPC: 1700 of 2192, ExecutionTime: 844.48 s
+dRdWTPC: 1800 of 2192, ExecutionTime: 852.29 s
+dRdWTPC: 1900 of 2192, ExecutionTime: 860.24 s
+dRdWTPC: 2000 of 2192, ExecutionTime: 867.88 s
+dRdWTPC: 2100 of 2192, ExecutionTime: 875.59 s
+dRdWTPC: 2191 of 2192, ExecutionTime: 882.5700000000001 s
+Solver Type: gmres
+GMRES Restart: 200
+ASM Overlap: 1
+Global PC Iters: 0
+Local PC Iters: 1
+Mat ReOrdering: rcm
+ILU PC Fill Level: 0
+GMRES Max Iterations: 6000
+GMRES Relative Tolerance: 1e-06
+GMRES Absolute Tolerance: 1e-16
+Solving Linear Equation... 882.55 s
+Main iteration 0 KSP Residual norm 3.608027195458e-02 882.94 s. 
+Main iteration 100 KSP Residual norm 9.808157411394e-03 909.02 s. 
+Main iteration 200 KSP Residual norm 5.680023778537e-04 940.80 s. 
+Main iteration 300 KSP Residual norm 4.940669218728e-04 966.61 s. 
+Main iteration 400 KSP Residual norm 5.116580611186e-05 998.26 s. 
+Main iteration 500 KSP Residual norm 2.241539928064e-05 1023.47 s. 
+Main iteration 600 KSP Residual norm 1.831020695308e-06 1054.89 s. 
+Main iteration 700 KSP Residual norm 1.698935844079e-06 1080.45 s. 
+Main iteration 800 KSP Residual norm 1.036003359966e-07 1112.11 s. 
+Main iteration 900 KSP Residual norm 3.867838241971e-08 1137.28 s. 
+Main iteration 907 KSP Residual norm 3.571838265396e-08 1139.35 s 
+**Completed**! Total iterations: 907. PetscConvergedReason: 2. 1139.35 s
+Residual tolerance satisfied, solution finished!
+Computing d[aero_residuals]/d[aero_vol_coords]^T * psi 1139.92 s
+DAFOAM adjoint D: {"seconds": 1135.6, "error": null, "iterations": 907, "reason": 2, "residual_norm": 3.57183826539603e-08, "converged": true, "gradient_kept_unconverged": false} (1141 s)
+Computing d[L]/d[aero_states]^T * psi 1143.2 s
+Computing d[L]/d[aero_vol_coords]^T * psi 1143.52 s
+Latest solution time 0.0001 less than 1, not renamed.
+Solving Linear Equation... 1144.51 s
+Main iteration 0 KSP Residual norm 9.329159339586e-02 1144.51 s. 
+Main iteration 100 KSP Residual norm 1.292977077017e-02 1170.76 s. 
+Main iteration 200 KSP Residual norm 9.990852040900e-04 1202.75 s. 
+Main iteration 300 KSP Residual norm 6.612120943740e-04 1228.95 s. 
+Main iteration 400 KSP Residual norm 2.240419513926e-05 1260.66 s. 
+Main iteration 500 KSP Residual norm 1.872120674394e-05 1286.98 s. 
+Main iteration 600 KSP Residual norm 1.753213157905e-06 1319.51 s. 
+Main iteration 700 KSP Residual norm 6.166082132720e-07 1345.66 s. 
+Main iteration 800 KSP Residual norm 1.279263232162e-07 1377.34 s. 
+Main iteration 900 KSP Residual norm 9.826921189698e-08 1403.04 s. 
+Main iteration 921 KSP Residual norm 9.313105637172e-08 1409.23 s 
+**Completed**! Total iterations: 921. PetscConvergedReason: 2. 1409.23 s
+Residual tolerance satisfied, solution finished!
+Computing d[aero_residuals]/d[aero_vol_coords]^T * psi 1409.75 s
+DAFOAM adjoint L: {"seconds": 271.9, "error": null, "iterations": 921, "reason": 2, "residual_norm": 9.313105637172429e-08, "converged": true, "gradient_kept_unconverged": false} (276 s)
+DAFOAM adjoint done: 1863 surface points, gradients ['D', 'L'], 1417 s
+Finalising parallel run
+Finalising parallel run

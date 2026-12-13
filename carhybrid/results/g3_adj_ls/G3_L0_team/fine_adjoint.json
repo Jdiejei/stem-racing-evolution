@@ -1,0 +1,87 @@
+{
+ "name": "G3_L0_team",
+ "state_kind": "coarse",
+ "cells": 50539,
+ "y_plus_max": null,
+ "pipeline_drag_mN": 274.0001027544276,
+ "pipeline_drag_se_mN": 0.0,
+ "pipeline_lift_mN": 112.60228372688793,
+ "dafoam_D_mN": 274.00745910764476,
+ "dafoam_L_mN": 112.60436482990451,
+ "F1_dafoam_vs_pipeline_drag": 2.6847994373913053e-05,
+ "F1_pass": true,
+ "lift_dafoam_vs_pipeline": 1.848188995556832e-05,
+ "F2_span_mN": 5.684341886080802e-14,
+ "F2_pass": true,
+ "F3_gmres_converged": {
+  "D": true,
+  "L": true
+ },
+ "F3_pass": true,
+ "F3_lift_converged": true,
+ "lift_dropped": null,
+ "gmres": {
+  "D": {
+   "seconds": 1135.6,
+   "error": null,
+   "iterations": 907,
+   "reason": 2,
+   "residual_norm": 3.57183826539603e-08,
+   "converged": true,
+   "gradient_kept_unconverged": false
+  },
+  "L": {
+   "seconds": 271.9,
+   "error": null,
+   "iterations": 921,
+   "reason": 2,
+   "residual_norm": 9.313105637172429e-08,
+   "converged": true,
+   "gradient_kept_unconverged": false
+  }
+ },
+ "gradients": [
+  "D",
+  "L"
+ ],
+ "primal_only": false,
+ "grad_json": true,
+ "norm_dT_du_s": null,
+ "resources": {
+  "cells": 50539,
+  "ranks": 4,
+  "score_ranks": 4,
+  "adjoint_states": 470139,
+  "peak_GB_whole_machine": 10.74,
+  "peak_GB_score": 1.6,
+  "peak_GB_dafoam": 10.74,
+  "baseline_GB": 1.13,
+  "kB_per_cell_dafoam_peak": 222.8,
+  "estimate_GB_at_150kB_per_cell": 7.6,
+  "gmres_restart": 200,
+  "estimate_GB_krylov_basis": 0.76,
+  "wall_s": {
+   "build": 0,
+   "score": 272,
+   "steady": 0,
+   "make_case": 0,
+   "dafoam": 1529,
+   "grad": 19
+  },
+  "score_wall_s": 272.0,
+  "dafoam_primal_s": 28.40712833404541,
+  "dafoam_adjoint_s": 1417.3088448047638,
+  "dafoam_adjoint_s_per_function": {
+   "D": 1141.3175344467163,
+   "L": 275.98859429359436
+  },
+  "job_wall_s": 1820,
+  "host_cores": 4,
+  "host_mem_GB": 15.3,
+  "host_swap_GB": 13.0,
+  "runner": "GitHub Actions 1000009941",
+  "runner_environment": "github-hosted",
+  "memory_samples": 182,
+  "sample_interval_s": 10
+ }
+}
