@@ -653,6 +653,7 @@ def ingest_grad(A, R):
             return line_from_gradients(A, note=f"grad retries exhausted ({why}); using {len(A['grads_at_x'])} earlier")
         return stop(A, f"iteration {A['i']}: grad {kind}: {why} ({A['gate_failures']} frames)", failed=True)
     g = load(D / "grad.json")
+    old_act = A.get("active") if is_levelset(A) else None
     if is_levelset(A):
         dT = np.asarray(g["dT_dc_s"], float)
         A["active"] = [int(i) for i in g["active"]]
@@ -672,6 +673,9 @@ def ingest_grad(A, R):
                               for nm, side in (wg.get("clipped") or {}).items()}
         dT = np.r_[dT, ds_]
     same = [np.asarray(v, float) for v in A.get("grads_at_x", [])]
+    if is_levelset(A) and same and old_act and old_act != A["active"]:
+        idx_map = {int(a): j for j, a in enumerate(old_act)}
+        same = [np.asarray([float(v[idx_map[a]]) if a in idx_map else 0.0 for a in A["active"]], float) for v in same]
     if same:
         rec["cos_with_previous_at_x"] = float(dT @ same[-1] / (np.linalg.norm(dT) * np.linalg.norm(same[-1]) + 1e-300))
     same.append(dT)
