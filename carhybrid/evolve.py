@@ -55,7 +55,7 @@ GENERATORS = ("streamline", "blobs", "pods", "cppn", "team")
 N_ELITES = 12                                       # archive size per representation (the search's own diversity)
 LATENT_DIM = 2                                      # learned descriptor dimensions (AURORA-style)
 SHAPE_GRID_MM = 7.0                                 # the fixed grid each body's field is sampled on (car frame)
-BG_DIV_GRAD = 4.2                                   # github backend: the coarse adjoint a 16 GB runner fits
+BG_DIV_GRAD = 10.0                                  # github backend: coarse unlayered upwind adjoint (locked C3 / G3)
 BG_DIV_PROD = 12.889                                # aws backend: the production mesh
 EXIT_NEXT, EXIT_REFUSED, EXIT_DONE, EXIT_WAIT = 0, 2, 3, 5
 RESULTS = HERE / "results"                                   # where share() writes a copied generation
@@ -201,10 +201,13 @@ def score_case(S, batch, gid, k, screen=True):
 def grad_case(S, batch, gid):
     r = S["designs"][gid]
     aws = S.get("grad_backend") == "aws"
-    return {"name": f"{batch}_{gid}_g", "type": "evo", "mode": "grad", "kind": r["kind"], "genome": r["genome"],
-            "k": int(S["gen"] % 4), "bg_div": BG_DIV_PROD if aws else BG_DIV_GRAD, "id": gid,
-            "runner": "aws" if aws else "hosted",
-            "grid": "24,9,12,9" if r["kind"] == "surfaces" else ""}
+    c = {"name": f"{batch}_{gid}_g", "type": "evo", "mode": "grad", "kind": r["kind"], "genome": r["genome"],
+         "k": int(S["gen"] % 4), "bg_div": BG_DIV_PROD if aws else BG_DIV_GRAD, "id": gid,
+         "runner": "aws" if aws else "hosted",
+         "grid": "24,9,12,9" if r["kind"] == "surfaces" else ""}
+    if not aws:
+        c["state"], c["state_iters"] = "coarse", 5000
+    return c
 
 
 BUILD_ABORT_VIOLATION = 99      # the builder refused the body as illegal ("illegal car: ...", e.g. no nose ahead of
