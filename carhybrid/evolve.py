@@ -334,10 +334,10 @@ def adjoint_children(S, kind, rng):
         import levelset_body as lsb
         act = np.asarray(g["active"], int)
         dT = np.asarray(g["dT_dc_s"], float)
-        d = LP.direction(dT, M, area, np.zeros(len(dT)))
+        L = lsb.LevelSetBody.from_dict(parent["body"])
+        d = LP.levelset_direction(dT, act, L.shape, M, area)
         if d is None:
             return []
-        L = lsb.LevelSetBody.from_dict(parent["body"])
         for a in (0.5, 1.0):
             C = L.c().ravel().copy()
             C[act] += a * r.get("radius_mm", 0.5) * d
@@ -909,16 +909,19 @@ def screen(rec_p, case_p, out_p):
     return 0
 
 
-def polish(campaign, top=2, grad_backend="aws", max_iter=10):
-    """Architecture A's second phase: the best `top` surfaces cars (by mean over >= 2 frames) each become a loop arm
-    (loop.py init "genome:<path>" 24,9,12,9) on the production adjoint. Level-set cars are not loop arms yet
-    (docs/DECISIONS.md: OPEN)."""
+def polish(campaign, top=2, grad_backend="github", max_iter=10, kind=None):
+    """Architecture A's second phase: the best `top` cars (by mean over >= 2 frames, or >= 1 if none have 2)
+    each become a loop arm (loop.py init "genome:<path>") on the coarse unlayered upwind adjoint (R5: supports both
+    levelset and surfaces)."""
     import loop as LP
     S = load(camp_dir(campaign) / "state.json")
+    k = kind or (S["kinds"][0] if S.get("kinds") else "levelset")
+    ids = ranked(S, k, 2)[:top] or ranked(S, k, 1)[:top]
     out = []
-    for gid in ranked(S, "surfaces", 2)[:top]:
+    for gid in ids:
         arm = f"{campaign}_{gid}"
-        LP.init(f"genome:{S['designs'][gid]['genome']}", "24,9,12,9", arm=arm, grad_backend=grad_backend,
+        grid = "24,9,12,9" if k == "surfaces" else "levelset"
+        LP.init(f"genome:{S['designs'][gid]['genome']}", grid, arm=arm, grad_backend=grad_backend,
                 max_iter=max_iter)
         out.append(arm)
     print(json.dumps({"arms": out}))

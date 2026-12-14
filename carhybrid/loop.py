@@ -308,6 +308,40 @@ def direction(g, M, area, x, lam=LAM, fixed=(), faces=None, step_mm=None, max_in
     return d
 
 
+def levelset_direction(g, active, shape, M, area, sigma=1.5, max_inf=5.0, info=None):
+    """Damped 3D-Gaussian-smoothed L2 descent for unbounded level-set B-spline coefficients (DECISIONS §6h).
+    Unbounded level-set metrics have near-zero eigenvalues on weakly-touching nodes, so solving -(M + lam I)^-1 g
+    directly blows up individual coefficients (caught in G3 Part 2 v1: max|dc| = 1,302 mm). Smoothing -g on the 3D
+    B-spline grid (sigma=1.5 cells = 6 mm), scaling to 1 mm RMS of surface motion under M, and capping |d_j| <= max_inf
+    (5.0 mm per 1 mm RMS unit -> <= 2.5 mm at r=0.5 mm) keeps steps smooth and legal."""
+    from scipy.ndimage import gaussian_filter
+
+    g = np.asarray(g, float)
+    act = np.asarray(active, int)
+    M = np.asarray(M, float)
+    if g.size == 0 or not area:
+        return None
+    G = np.zeros(tuple(shape), float)
+    G.ravel()[act] = -g
+    d = gaussian_filter(G, sigma=float(sigma)).ravel()[act]
+    if float(g @ d) >= 0.0:
+        d = -g.copy()
+    rms = float(np.sqrt(max(float(d @ M @ d), 0.0) / float(area)))
+    if not np.isfinite(rms) or rms <= 1e-12:
+        return None
+    d = d / rms
+    n_clipped = int(np.sum(np.abs(d) > float(max_inf)))
+    if max_inf is not None:
+        d = np.clip(d, -float(max_inf), float(max_inf))
+    if float(g @ d) >= 0.0:
+        return None
+    rms_after = float(np.sqrt(max(float(d @ M @ d), 0.0) / float(area)))
+    if info is not None:
+        info.update(sigma=float(sigma), max_inf=float(max_inf), n_clipped=n_clipped,
+                    max_abs=float(np.max(np.abs(d))), rms_mm_per_unit=rms_after)
+    return d
+
+
 def box_report(x, d, a, r, M=None, area=None):
     """What the box did to the step x + a r d: how many numbers it clipped, and the surface motion actually made (mm
     RMS, if the metric is given) against the a r intended."""
@@ -338,10 +372,19 @@ def new_batch(A, stage):
     return f"loop_{A['arm']}_{A['i']}_{stage}_{A['batch_seq']}"
 
 
+def is_levelset(A):
+    return A.get("genome_kind") == "levelset"
+
+
 def grad_cases(A, batch):
     b = A["grad"]
-    c = {"name": f"{batch}_g", "type": "fine_adjoint", "layout": A["layout"], "u": u_str(A["u"]), "k": A["grad_k"],
-         "bg_div": b["bg_div"], "grid": A["grid"], "runner": "aws" if b["backend"] == "aws" else "hosted"}
+    if is_levelset(A):
+        c = {"name": f"{batch}_g", "type": "evo", "mode": "grad", "kind": "levelset",
+             "genome": A["current_genome"], "k": A["grad_k"], "bg_div": b["bg_div"],
+             "runner": "aws" if b["backend"] == "aws" else "hosted"}
+    else:
+        c = {"name": f"{batch}_g", "type": "fine_adjoint", "layout": A["layout"], "u": u_str(A["u"]), "k": A["grad_k"],
+             "bg_div": b["bg_div"], "grid": A["grid"], "runner": "aws" if b["backend"] == "aws" else "hosted"}
     if b.get("state") == "coarse":
         c["state"], c["state_iters"] = "coarse", int(b.get("state_iters") or COARSE_ITERS)
     if b.get("np"):
@@ -357,7 +400,56 @@ def frames_now(A):
     return FRAMESETS[(A.get("dir_seq", 1) - 1) % len(FRAMESETS)]
 
 
+def _line_cases_levelset(A, batch):
+    import copy
+    sys.path.insert(0, str(HERE))
+    import genome as GN
+    GN.builder()
+    import levelset_body as lsb
+
+    r = float(A["radius_mm"])
+    d = np.asarray(A["direction"], float)
+    act = np.asarray(A["active"], int)
+    par = GN.load(ROOT / A["current_genome"])
+    L = lsb.LevelSetBody.from_dict(par["body"])
+    gdir = LOOP / "genomes"
+    gdir.mkdir(parents=True, exist_ok=True)
+
+    cands_g = {"base": A["current_genome"]}
+    cands_k = {"base": Path(A["current_genome"]).name}
+    for tag, a in STEPS:
+        C = L.c().ravel().copy()
+        C[act] += a * r * d
+        c = copy.deepcopy(par)
+        c["body"] = L.with_coef(C.reshape(L.shape)).as_dict()
+        c.update(id=f"{batch}_{tag}", op=f"loop:{tag}")
+        out_p = gdir / f"{batch}_{tag}.json"
+        save(out_p, c)
+        rel = str(out_p.resolve().relative_to(ROOT)) if out_p.resolve().is_relative_to(ROOT) else str(out_p)
+        cands_g[tag] = rel
+        cands_k[tag] = out_p.name
+    A["candidate_genomes"] = cands_g
+    A["candidate_keys"] = cands_k
+    A["candidates"] = {tag: [] for tag in cands_g}
+    A["box"] = {}
+    A["frames"] = list(frames_now(A))
+    cases = []
+    for tag, gp in cands_g.items():
+        key = cands_k[tag]
+        for k in A["frames"]:
+            if str(k) in A["meas"].get(key, {}):
+                continue
+            c = {"name": f"{batch}_{tag}_k{k}", "type": "evo", "mode": "score", "kind": "levelset",
+                 "genome": gp, "k": k}
+            if A.get("line_bg_div"):
+                c["bg_div"] = A["line_bg_div"]
+            cases.append(c)
+    return cases
+
+
 def line_cases(A, batch):
+    if is_levelset(A):
+        return _line_cases_levelset(A, batch)
     x, d, r = xvec(A), np.asarray(A["direction"], float), A["radius_mm"]
     cands = {"base": x}
     for tag, a in STEPS:
@@ -561,7 +653,11 @@ def ingest_grad(A, R):
             return line_from_gradients(A, note=f"grad retries exhausted ({why}); using {len(A['grads_at_x'])} earlier")
         return stop(A, f"iteration {A['i']}: grad {kind}: {why} ({A['gate_failures']} frames)", failed=True)
     g = load(D / "grad.json")
-    dT = np.asarray(g["dT_du_s"], float)
+    if is_levelset(A):
+        dT = np.asarray(g["dT_dc_s"], float)
+        A["active"] = [int(i) for i in g["active"]]
+    else:
+        dT = np.asarray(g["dT_du_s"], float)
     rel = lambda p: str((Path(R) / name / p).resolve().relative_to(ROOT)) if Path(R).resolve().is_relative_to(ROOT) \
         else str(Path(R) / name / p)
     A["metric"] = {"body": rel(g["metric_file"])}
@@ -591,9 +687,17 @@ def line_from_gradients(A, note=None):
     M, area = metric_of(A)
     # numbers at a wing topology boundary (no derivative either side) are not moved by the line
     box = {}
-    d = direction(gm, M, area, xvec(A), fixed=A.get("held_numbers") or [],
-                  faces={int(j): v for j, v in (A.get("clipped_faces") or {}).items()},
-                  step_mm=shortest_step_mm(A), info=box)
+    if is_levelset(A):
+        sys.path.insert(0, str(HERE))
+        import genome as GN
+        GN.builder()
+        import levelset_body as lsb
+        L = lsb.LevelSetBody.from_dict(GN.load(ROOT / A["current_genome"])["body"])
+        d = levelset_direction(gm, A["active"], L.shape, M, area, info=box)
+    else:
+        d = direction(gm, M, area, xvec(A), fixed=A.get("held_numbers") or [],
+                      faces={int(j): v for j, v in (A.get("clipped_faces") or {}).items()},
+                      step_mm=shortest_step_mm(A), info=box)
     if d is None:
         return stop(A, f"iteration {A['i']}: no feasible descent direction in the box")
     A["direction"] = d.tolist()
@@ -647,10 +751,13 @@ def classify(cands):
 def ingest_line(A, R, evo):
     batch = A["pending"]
     frames = A["frames"]
+    def _cand_key(tag, xc):
+        return A["candidate_keys"][tag] if is_levelset(A) else xkey(A, xc)
+
     # every score this stage produced goes to the cache of the design it was taken at
     failed = {}
     for tag, xc in A["candidates"].items():
-        key = xkey(A, xc)
+        key = _cand_key(tag, xc)
         for k in frames:
             name = f"{batch}_{tag}_k{k}"
             if name not in A["pending_cases"]:
@@ -662,7 +769,7 @@ def ingest_line(A, R, evo):
                 A["meas"].setdefault(key, {})[str(k)] = {"T": T, "se": se, "batch": batch, **info}
     rows = {}
     for tag, xc in A["candidates"].items():
-        m = A["meas"].get(xkey(A, xc), {})
+        m = A["meas"].get(_cand_key(tag, xc), {})
         fr = {k: m.get(str(k)) for k in frames}
         rows[tag] = {"ok": all(v is not None for v in fr.values()), "frames": fr,
                      "illegal": any(failed.get((tag, k), {}).get("illegal") for k in frames)}
@@ -690,7 +797,9 @@ def ingest_line(A, R, evo):
         for tag, a in STEPS:
             r = rows[tag]
             c = {"a": a, "ok": r["ok"], "illegal": r["illegal"], "x": A["candidates"][tag]}
-            if g is not None:
+            if is_levelset(A) and (A.get("direction_info") or {}).get("predicted_s_per_mm") is not None:
+                c["predicted_s"] = float(a * A["radius_mm"] * A["direction_info"]["predicted_s_per_mm"])
+            elif g is not None:
                 c["predicted_s"] = float(np.dot(g, np.asarray(A["candidates"][tag]) - xvec(A)))
             if r["ok"]:
                 Dk = np.asarray([r["frames"][k]["T"] - base[k]["T"] for k in frames])
@@ -732,9 +841,21 @@ def ingest_line(A, R, evo):
     A["i"] += 1
     if log["accepted"]:
         a = dict(STEPS)[log["accepted"]]
-        A["u"], s_new = split_x(A, A["candidates"][log["accepted"]])
-        if nw(A):
-            A["s"] = s_new
+        if is_levelset(A):
+            tag = log["accepted"]
+            fit = Path(R) / f"{batch}_{tag}_k{frames[0]}" / "genome.json"
+            if fit.exists():
+                gdir = LOOP / "genomes"
+                gdir.mkdir(parents=True, exist_ok=True)
+                dst = gdir / f"{A['arm']}_i{A['i']}.json"
+                dst.write_text(fit.read_text())
+                A["current_genome"] = str(dst.resolve().relative_to(ROOT)) if dst.resolve().is_relative_to(ROOT) else str(dst)
+            else:
+                A["current_genome"] = A["candidate_genomes"][tag]
+        else:
+            A["u"], s_new = split_x(A, A["candidates"][log["accepted"]])
+            if nw(A):
+                A["s"] = s_new
         A["grads_at_x"] = []
         A["radius_mm"] = float(np.clip(a * r0, R_MIN_MM, R_MAX_MM))
         A.setdefault("accepted", []).append({"i": A["i"] - 1, "tag": log["accepted"], "delta_s": log["best_delta_s"],
@@ -767,8 +888,21 @@ def init(layout, grid, arm=None, kind="adjoint", radius_mm=RADIUS0_MM, seed=SEED
     if arm_path(arm).exists() and not force:
         print(f"arm {arm} exists ({load(arm_path(arm))['status']}); --force to start it again", file=sys.stderr)
         return EXIT_REFUSED
-    n = grid_n(grid)
-    A = {"arm": arm, "kind": kind, "layout": layout, "grid": str(grid), "n": n, "u": [0.0] * n,
+    genome_kind, current_genome = None, None
+    if str(layout).startswith("genome:"):
+        gp = Path(str(layout)[7:])
+        g_abs = gp if gp.is_absolute() else (ROOT / gp)
+        g_obj = load(g_abs)
+        if g_obj and g_obj.get("kind") == "levelset":
+            genome_kind = "levelset"
+            gdir = LOOP / "genomes"
+            gdir.mkdir(parents=True, exist_ok=True)
+            dst = gdir / f"{arm}_i0.json"
+            dst.write_text(g_abs.read_text())
+            current_genome = str(dst.resolve().relative_to(ROOT)) if dst.resolve().is_relative_to(ROOT) else str(dst)
+    n = 0 if genome_kind == "levelset" else grid_n(grid)
+    A = {"arm": arm, "kind": kind, "layout": layout, "grid": "" if genome_kind == "levelset" else str(grid),
+         "genome_kind": genome_kind, "current_genome": current_genome, "n": n, "u": [0.0] * n,
          "radius_mm": float(radius_mm), "radius0_mm": float(radius_mm), "i": 0, "seed": int(seed),
          "max_iter": int(max_iter), "line_bg_div": float(line_bg_div) if line_bg_div else None,
          "grad": {"backend": grad_backend, "state": grad_state,
