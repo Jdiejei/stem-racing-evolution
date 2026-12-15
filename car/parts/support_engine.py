@@ -85,6 +85,11 @@ class SupportDesign:
     disc_r_mm: float = 12.0         # beam_support's disc
     disc_recess_mm: float = 1.0     # disc's outer face this far inside the wheel's inner face
     hubcap: bool = True
+    hubcap_r_mm: float = 12.0       # outer radius (mm); < 2.8 disables hubcap; <= 12.25 for rim & T3.7 clearance
+    hubcap_recess_mm: float = 0.0   # outer rim recess inboard of wheel outer face y_out (mm, >= 0)
+    hubcap_dome_mm: float = 0.0     # organic axial curvature (+ convex dome, - concave dish, mm; clipped <= y_out)
+    hubcap_edge_r_mm: float = 0.0   # outer edge rounding / bevel width (mm)
+    hubcap_p: float = 2.0           # superellipse profile exponent (1.2 conical -> 2.0 ellipsoid -> 4.0 flat-top)
     material_g_cm3: float = bsm.ABS_G_CM3
 
 
@@ -483,10 +488,13 @@ def build_axle(sd: SupportDesign, body_mm, x_axle, z_axle, R, y_inner, wheel_wid
     h0 = max(sd.saddle_h_mm if h_mm is None else h_mm, bsm.PRINT_MIN_MM)
     chord = sd.chord_mm if chord_mm is None else chord_mm
     st = {"tag": tag, "t_mm": t0, "saddle_h_mm": h0, "chord_mm": chord}
+    has_cap = bool(sd.hubcap and sd.hubcap_r_mm >= 2.8)
+    cap_t = bsm.BeamSupport().hubcap_t_mm
     y_out = y_inner + wheel_width
     y_disc = y_inner + sd.disc_recess_mm
     y_bear = y_inner + 0.5 * (hub_mm[0] + hub_mm[1])
-    y_tip = y_out - (bsm.BeamSupport().hubcap_t_mm if sd.hubcap else 0.0)
+    y_tip = y_out - (cap_t + max(0.0, float(sd.hubcap_recess_mm)) if has_cap else 0.0)
+    y_tip = max(y_tip, y_bear + bsm.BEARING_W_MM / 2.0 + 0.5)
 
     # the body near this axle
     half = R + 2.0
@@ -644,11 +652,9 @@ def build_axle(sd: SupportDesign, body_mm, x_axle, z_axle, R, y_inner, wheel_wid
     # Re-clip against cylinder/claw/track bounds if _closed() added any pinch-bridging capsules.
     part = _clean(part ^ keep ^ _box(x_axle - half - 3, x_axle + half + 3, 0.0, y_out + 2.0, TRACK_MIN_MM + 0.1, bb[5] + 2.0))
     cap = None
-    if sd.hubcap:
-        hub_r, hub_len = 2.5, 2.0
-        cap = _revolve([(0.0, y_tip), (bsm.STUB_D_MM / 2, y_tip), (bsm.STUB_D_MM / 2, y_tip - hub_len),
-                        (hub_r, y_tip - hub_len), (hub_r, y_tip), (bs.hubcap_r_mm, y_tip),
-                        (bs.hubcap_r_mm, y_out), (0.0, y_out)], x_axle, z_axle)
+    if has_cap:
+        cap = _build_organic_hubcap(sd, x_axle, z_axle, y_tip, y_out, cap_t)
+    st["hubcap_r_mm"] = float(sd.hubcap_r_mm) if has_cap else 0.0
     slot, _ = _closed(_clean(part ^ Bbig))                   # the foam the slot removes
     st["slot_mm3"] = slot.volume()
     st.update(_structure(part, x_axle, y_side, y_d0, y_bear, R, st))
@@ -656,6 +662,54 @@ def build_axle(sd: SupportDesign, body_mm, x_axle, z_axle, R, y_inner, wheel_wid
             "_struct": st, "geom": dict(x_axle=x_axle, z_axle=z_axle, R=R, y_inner=y_inner, y_out=y_out,
                                          y_side=y_side, y_d0=y_d0, y_bear=y_bear, chord=chord, y_root=y_root,
                                          y_flare=y_d0 - sd.fillet_mm)}
+
+
+def _build_organic_hubcap(sd: SupportDesign, x_axle: float, z_axle: float, y_tip: float, y_out: float, t_min: float):
+    """Organic revolved wheel hubcap (manifold, mm): flat, full-diameter, small-boss, concave dish, or convex
+    dome/spinner, with smooth outer edge rounding and guaranteed >= t_min wall and y <= y_out."""
+    R = float(sd.hubcap_r_mm)
+    hub_r, hub_len = 2.5, 2.0
+    recess = max(0.0, float(sd.hubcap_recess_mm))
+    dome = float(sd.hubcap_dome_mm)
+    edge_r = max(0.0, min(float(sd.hubcap_edge_r_mm), max(0.0, R - hub_r - 0.3)))
+    p = max(1.1, min(6.0, float(sd.hubcap_p)))
+
+    # If flat defaults (team car), keep exact original 8-point profile bit-for-bit
+    if abs(recess) < 1e-6 and abs(dome) < 1e-6 and abs(edge_r) < 1e-6:
+        return _revolve([(0.0, y_tip), (bsm.STUB_D_MM / 2, y_tip), (bsm.STUB_D_MM / 2, y_tip - hub_len),
+                         (hub_r, y_tip - hub_len), (hub_r, y_tip), (R, y_tip),
+                         (R, y_out), (0.0, y_out)], x_axle, z_axle)
+
+    y_rim_out = min(y_out, max(y_tip + t_min, y_out - recess))
+    # Clamp dome so centre stays <= y_out and never thins below t_min over the back face
+    if dome > 0:
+        dome = min(dome, max(0.0, y_out - y_rim_out))
+    else:
+        dome = max(dome, -(y_rim_out - (y_tip + t_min)))
+
+    # Outer organic face from r = R down to r = 0
+    rs = np.linspace(R, 0.0, 18)
+    outer = []
+    for r in rs:
+        u = min(1.0, max(0.0, r / R))
+        y_face = y_rim_out + dome * (1.0 - u ** p)
+        if edge_r > 1e-6 and r > R - edge_r:
+            t_e = (r - (R - edge_r)) / edge_r
+            # Smooth quarter-ellipse bevel into the rim edge (keeping >= t_min)
+            drop = min(0.6 * (y_face - y_tip), edge_r * 0.45)
+            y_face = max(y_tip + 0.5 * t_min, y_face - drop * (1.0 - math.sqrt(max(0.0, 1.0 - t_e * t_e))))
+        outer.append((float(r), float(min(y_out, y_face))))
+
+    # Back face: press-fit sleeve around stub, then flat/sloped inner face out to R
+    prof = [
+        (0.0, y_tip),
+        (bsm.STUB_D_MM / 2, y_tip),
+        (bsm.STUB_D_MM / 2, y_tip - hub_len),
+        (hub_r, y_tip - hub_len),
+        (hub_r, y_tip),
+        (R, y_tip),
+    ] + outer
+    return _revolve(prof, x_axle, z_axle)
 
 
 def _revolve(profile_ry, x, z):
@@ -856,8 +910,9 @@ def gates(r, tag) -> dict:
            f"fit_{tag}_arm_reaches_disc": st["arm_span_mm"] + 1.5,
            f"fit_{tag}_disc_in_rim": bsm.RIM_INNER_R_MM - 0.5 - r["_struct"].get("disc_r_mm", 12.0)}
     if r.get("hubcap") is not None:
-        out[f"fit_{tag}_hubcap_in_rim"] = bsm.RIM_INNER_R_MM - 0.5 - bsm.BeamSupport().hubcap_r_mm
-        out[f"T3.7_{tag}_hubcap_clearance"] = g["z_axle"] - bsm.BeamSupport().hubcap_r_mm - TRACK_MIN_MM
+        hr = float(r["_struct"].get("hubcap_r_mm", bsm.BeamSupport().hubcap_r_mm))
+        out[f"fit_{tag}_hubcap_in_rim"] = bsm.RIM_INNER_R_MM - 0.5 - hr
+        out[f"T3.7_{tag}_hubcap_clearance"] = g["z_axle"] - hr - TRACK_MIN_MM
     gx, gy = st.pop("grid_xs"), st.pop("grid_ys")
     wall, under, n = column_check(_to_trimesh(r["body_local"]), part, gx, gy[gy <= g["y_side"] + 0.5])
     out[f"machining_{tag}_foam_over_slot"] = wall

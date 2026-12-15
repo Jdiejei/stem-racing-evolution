@@ -206,10 +206,16 @@ def organic_freeform(d) -> dict | None:
 def support_design(v=None) -> dict:
     """support_engine.SupportDesign's numbers from parameter values (the catalogue's values by default)."""
     v = v or {p["name"]: p["value"] for p in PARAMS}
+    hr = float(v.get("sup_hubcap_r", 12.0))
     return dict(chord_mm=float(v["sup_chord"]), t_mm=float(v["sup_t"]), taper=float(v["sup_taper"]),
                 fillet_mm=float(v["sup_fillet"]),
                 saddle_h_mm=float(v["sup_saddle_h"]), disc_r_mm=float(v["sup_disc_r"]),
-                disc_recess_mm=float(v["sup_disc_recess"]))
+                disc_recess_mm=float(v["sup_disc_recess"]),
+                hubcap=bool(hr >= 2.8), hubcap_r_mm=hr,
+                hubcap_recess_mm=float(v.get("sup_hubcap_recess", 0.0)),
+                hubcap_dome_mm=float(v.get("sup_hubcap_dome", 0.0)),
+                hubcap_edge_r_mm=float(v.get("sup_hubcap_edge_r", 0.0)),
+                hubcap_p=float(v.get("sup_hubcap_p", 2.0)))
 
 
 def _strut(v, prefix):

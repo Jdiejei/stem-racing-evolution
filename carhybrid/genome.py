@@ -211,14 +211,54 @@ def shape_params(evo=None):
     return {q["name"]: (float(q["lo"]), float(q["hi"]), float(q["value"])) for q in LG.PARAMS if q.get("mode") == "shape"}
 
 
+def seed_hubcap(rng, archetype=None):
+    """Diverse wheel hubcap seed archetypes (owner 2026-12-15):
+      - no_hubcap:      open bare wheel (sup_hubcap_r = 0.0)
+      - full_diameter:  full wheel diameter (12.0-12.2 mm, tiny rim & T3.7 clearance), flush aero cover
+      - small_boss:     compact center-hub cap (4.0-6.8 mm)
+      - dished_aero:    recessed concave aero dish (9.5-12.1 mm)
+      - domed_spinner:  organic convex aero dome/spinner (8.5-12.1 mm)
+    """
+    archetypes = ("no_hubcap", "full_diameter", "small_boss", "dished_aero", "domed_spinner")
+    kind = archetype or archetypes[int(rng.integers(len(archetypes)))]
+    if kind == "no_hubcap":
+        return {"sup_hubcap_r": 0.0, "sup_hubcap_recess": 0.0, "sup_hubcap_dome": 0.0,
+                "sup_hubcap_edge_r": 0.0, "sup_hubcap_p": 2.0}
+    if kind == "full_diameter":
+        return {"sup_hubcap_r": round(float(rng.uniform(11.9, 12.2)), 4),
+                "sup_hubcap_recess": round(float(rng.uniform(0.0, 0.3)), 4),
+                "sup_hubcap_dome": round(float(rng.uniform(0.0, 0.4)), 4),
+                "sup_hubcap_edge_r": round(float(rng.uniform(0.0, 0.8)), 4),
+                "sup_hubcap_p": round(float(rng.uniform(2.0, 3.8)), 4)}
+    if kind == "small_boss":
+        return {"sup_hubcap_r": round(float(rng.uniform(3.8, 6.8)), 4),
+                "sup_hubcap_recess": round(float(rng.uniform(0.0, 1.0)), 4),
+                "sup_hubcap_dome": round(float(rng.uniform(-0.3, 0.9)), 4),
+                "sup_hubcap_edge_r": round(float(rng.uniform(0.3, 1.5)), 4),
+                "sup_hubcap_p": round(float(rng.uniform(1.4, 2.6)), 4)}
+    if kind == "dished_aero":
+        return {"sup_hubcap_r": round(float(rng.uniform(9.5, 12.1)), 4),
+                "sup_hubcap_recess": round(float(rng.uniform(0.5, 1.8)), 4),
+                "sup_hubcap_dome": round(float(rng.uniform(-1.3, -0.4)), 4),
+                "sup_hubcap_edge_r": round(float(rng.uniform(0.4, 1.6)), 4),
+                "sup_hubcap_p": round(float(rng.uniform(1.8, 3.2)), 4)}
+    return {"sup_hubcap_r": round(float(rng.uniform(8.5, 12.1)), 4),
+            "sup_hubcap_recess": round(float(rng.uniform(0.4, 1.5)), 4),
+            "sup_hubcap_dome": round(float(rng.uniform(0.5, 1.4)), 4),
+            "sup_hubcap_edge_r": round(float(rng.uniform(0.8, 2.2)), 4),
+            "sup_hubcap_p": round(float(rng.uniform(1.2, 2.4)), 4)}
+
+
 def seed_shape(gen, rng, evo=None):
     """A seed's shape numbers: the team seed keeps the team's values; every other seed draws each one uniformly in its
-    range, so the searches start from the whole range, not from a preset (owner 2026-11-29: the supports designed by
-    the searches like everything else)."""
+    range, with diverse hubcap archetypes (no_hubcap, full_diameter, small_boss, dished_aero, domed_spinner)."""
     S = shape_params(evo)
     if gen == "team":
         return {k: v for k, (lo, hi, v) in S.items()}
-    return {k: round(float(rng.uniform(lo, hi)), 6) for k, (lo, hi, v) in S.items()}
+    out = {k: round(float(rng.uniform(lo, hi)), 6) for k, (lo, hi, v) in S.items()}
+    if "sup_hubcap_r" in S:
+        out.update(seed_hubcap(rng))
+    return out
 
 
 def seed_support_field(evo=None):
@@ -452,6 +492,8 @@ def mutate(g, rng, evo=None, p_layout=0.3, p_wing=0.3, strength=1.0, body_moves=
                 lo, hi, _ = S[k]
                 c["shape"][k] = round(float(np.clip(float(c["shape"][k]) + rng.normal(0, 0.1 * strength * (hi - lo)),
                                                     lo, hi)), 6)
+        if "sup_hubcap_r" in S and rng.random() < 0.15:
+            c["shape"].update(seed_hubcap(rng))
         ops.append("shape")
     if rng.random() < p_support:                               # the wings' supports as fields
         ops.append(_support_move(c, rng, evo))
