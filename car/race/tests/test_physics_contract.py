@@ -71,7 +71,7 @@ def test_full_car_quantities_is_distinct_type_from_half():
 
 
 def test_time_coefficient_is_the_approved_calibration():
-    assert TIME_COEFFICIENT == 0.802      # team lead, 2026-11-09
+    assert TIME_COEFFICIENT == 1.0        # owner, 2026-12-15 (removed legacy 0.802 factor)
 
 
 def test_reference_condition_constants():

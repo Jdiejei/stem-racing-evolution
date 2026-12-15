@@ -78,7 +78,8 @@ DEFAULT_ROLLING_MU: float = 0.010
 # 2026-11-09: set to 0.802 by the team lead. It is a CALIBRATION FACTOR on the
 # model's race time (model x 0.802), not physics; 1.0 still means the plain,
 # uncalibrated model and is what race_value_and_grad_guarded also accepts.
-TIME_COEFFICIENT: float = 0.802
+# 2026-12-15 (owner): removed legacy 0.802 time coefficient; 1.0 = plain unscaled physics time (~1.0 s).
+TIME_COEFFICIENT: float = 1.0
 
 # Wind-tunnel drag correction (reviewer Q11 = A, 2026-11-13): CFD drag / 1.09,
 # error bar +- 0.04 (DRAG_BIAS_RANGE), from the Ahmed benchmarks.
