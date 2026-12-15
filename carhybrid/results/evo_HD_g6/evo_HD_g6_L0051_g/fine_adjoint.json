@@ -1,0 +1,87 @@
+{
+ "name": "evo_HD_g6_L0051_g",
+ "state_kind": "coarse",
+ "cells": 51302,
+ "y_plus_max": null,
+ "pipeline_drag_mN": 316.3723469151179,
+ "pipeline_drag_se_mN": 0.0010365266534603705,
+ "pipeline_lift_mN": 83.59419999028184,
+ "dafoam_D_mN": 316.3807403145009,
+ "dafoam_L_mN": 83.32013707968581,
+ "F1_dafoam_vs_pipeline_drag": 2.6530129655366608e-05,
+ "F1_pass": true,
+ "lift_dafoam_vs_pipeline": -0.0032784919363770815,
+ "F2_span_mN": 0.01851301025715202,
+ "F2_pass": true,
+ "F3_gmres_converged": {
+  "D": true,
+  "L": true
+ },
+ "F3_pass": true,
+ "F3_lift_converged": true,
+ "lift_dropped": null,
+ "gmres": {
+  "D": {
+   "seconds": 1515.9,
+   "error": null,
+   "iterations": 840,
+   "reason": 2,
+   "residual_norm": 3.8963046985220845e-08,
+   "converged": true,
+   "gradient_kept_unconverged": false
+  },
+  "L": {
+   "seconds": 220.5,
+   "error": null,
+   "iterations": 709,
+   "reason": 2,
+   "residual_norm": 9.307972873139338e-08,
+   "converged": true,
+   "gradient_kept_unconverged": false
+  }
+ },
+ "gradients": [
+  "D",
+  "L"
+ ],
+ "primal_only": false,
+ "grad_json": true,
+ "norm_dT_du_s": null,
+ "resources": {
+  "cells": 51302,
+  "ranks": 4,
+  "score_ranks": 4,
+  "adjoint_states": 477396,
+  "peak_GB_whole_machine": 10.94,
+  "peak_GB_score": 1.51,
+  "peak_GB_dafoam": 10.94,
+  "baseline_GB": 1.0,
+  "kB_per_cell_dafoam_peak": 223.6,
+  "estimate_GB_at_150kB_per_cell": 7.7,
+  "gmres_restart": 200,
+  "estimate_GB_krylov_basis": 0.77,
+  "wall_s": {
+   "build": 0,
+   "score": 504,
+   "steady": 0,
+   "make_case": 0,
+   "dafoam": 1864,
+   "grad": 22
+  },
+  "score_wall_s": 502.9,
+  "dafoam_primal_s": 30.99045157432556,
+  "dafoam_adjoint_s": 1748.5867550373077,
+  "dafoam_adjoint_s_per_function": {
+   "D": 1523.0744864940643,
+   "L": 225.51027703285217
+  },
+  "job_wall_s": 2390,
+  "host_cores": 4,
+  "host_mem_GB": 15.6,
+  "host_swap_GB": 13.0,
+  "runner": "GitHub Actions 1000010125",
+  "runner_environment": "github-hosted",
+  "memory_samples": 239,
+  "sample_interval_s": 10
+ }
+}

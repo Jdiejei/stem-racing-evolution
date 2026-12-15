@@ -1,0 +1,72 @@
+{
+ "D_half_N": 0.31638074031450086,
+ "L_half_N": 0.0833201370796858,
+ "functions": [
+  "D",
+  "L"
+ ],
+ "gradients": [
+  "D",
+  "L"
+ ],
+ "adjoint_method": "Krylov",
+ "n_surface_points": 1625,
+ "primal_s": 30.99045157432556,
+ "adjoint_s": 1748.5867550373077,
+ "adjoint_s_per_function": {
+  "D": 1523.0744864940643,
+  "L": 225.51027703285217
+ },
+ "nproc": 4,
+ "gmres_rel_tol": 1e-06,
+ "gmres": {
+  "D": {
+   "seconds": 1515.9,
+   "error": null,
+   "iterations": 840,
+   "reason": 2,
+   "residual_norm": 3.8963046985220845e-08,
+   "converged": true,
+   "gradient_kept_unconverged": false
+  },
+  "L": {
+   "seconds": 220.5,
+   "error": null,
+   "iterations": 709,
+   "reason": 2,
+   "residual_norm": 9.307972873139338e-08,
+   "converged": true,
+   "gradient_kept_unconverged": false
+  }
+ },
+ "sum_dD_dXs": [
+  -0.12433830232172066,
+  4.594299129699807,
+  3.795940804645568
+ ],
+ "sum_dL_dXs": [
+  2.5413267792028438,
+  3.0274376393058593,
+  1.821035228916118
+ ],
+ "gmres_log": {
+  "D": {
+   "iterations": 840,
+   "reason": 2,
+   "converged": true,
+   "residual_first": 0.03938583742351,
+   "residual_last": 3.896304698522e-08,
+   "relative_drop": 9.8926541960391e-07,
+   "seconds_per_iteration": 0.29092857142857154
+  },
+  "L": {
+   "iterations": 709,
+   "reason": 2,
+   "converged": true,
+   "residual_first": 0.09363369660948,
+   "residual_last": 9.307972873139e-08,
+   "relative_drop": 9.94083669681435e-07,
+   "seconds_per_iteration": 0.2948236953455571
+  }
+ }
+}
