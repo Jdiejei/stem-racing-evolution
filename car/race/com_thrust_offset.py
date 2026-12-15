@@ -40,10 +40,12 @@ DIGITISED_T_S = (4.24, 4.27, 4.30, 4.34, 4.385, 4.435, 4.495, 4.52, 4.58, 4.635,
                  4.84, 4.905)
 DZ_RANGE_MM = (2.5, 10.0)
 DZ_REF_MM = 7.7
-# 2026-12-15 (owner): exact physics transfer from the 4.24-4.905 s 8 g CO2 test jig (inverted m_study = 411.78 g,
-# fitted d(mu)/d(dz) = +0.003638 / mm across all 17 points, R^2 = 0.9761) onto a 48.2 g (~1.0 s) competition car:
-# gives dT/d(dz) = 0.537 ms/mm (0.0587 %/mm vs. raw study 1.945 %/mm -> WEIGHT = 0.0302).
-WEIGHT = 0.0302
+# 2026-12-15 (owner, docs/DECISIONS.md T7): one-time 0.47 s CO2 launch energy-loss transfer from the 4.24-4.905 s
+# 8 g CO2 test jig (inverted m_study = 411.67 g, dE = 0..1.420 J across dz = 2.5..10.0 mm, slope +0.1955 J/mm,
+# R^2 = 0.9802) onto a 48.2 g (72 g eff., ~1.0 s) competition car: dT/d(dz) = 1.68 ms/mm (0.1823 %/mm vs. raw study
+# 1.9449 %/mm -> WEIGHT = 0.0937, ~7.6 mN/mm drag eq.). Cross-checked by first-principles pitch scrub (mu_scrub=0.20
+# -> 1.60 ms/mm, WEIGHT = 0.090).
+WEIGHT = 0.0937
 
 _B, _A = np.polyfit(np.asarray(DIGITISED_DZ_MM), np.asarray(DIGITISED_T_S), 1)
 
