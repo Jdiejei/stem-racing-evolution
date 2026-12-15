@@ -219,8 +219,14 @@ def seed_hubcap(rng, archetype=None):
       - dished_aero:    recessed concave aero dish (9.5-12.1 mm)
       - domed_spinner:  organic convex aero dome/spinner (8.5-12.1 mm)
     """
-    archetypes = ("no_hubcap", "full_diameter", "small_boss", "dished_aero", "domed_spinner")
+    archetypes = ("no_hubcap", "full_diameter", "small_boss", "dished_aero", "domed_spinner", "free_radius")
     kind = archetype or archetypes[int(rng.integers(len(archetypes)))]
+    if kind == "free_radius":
+        return {"sup_hubcap_r": round(float(rng.uniform(2.8, 12.2)), 4),
+                "sup_hubcap_recess": round(float(rng.uniform(0.0, 2.5)), 4),
+                "sup_hubcap_dome": round(float(rng.uniform(-1.5, 1.5)), 4),
+                "sup_hubcap_edge_r": round(float(rng.uniform(0.0, 2.5)), 4),
+                "sup_hubcap_p": round(float(rng.uniform(1.2, 4.0)), 4)}
     if kind == "no_hubcap":
         return {"sup_hubcap_r": 0.0, "sup_hubcap_recess": 0.0, "sup_hubcap_dome": 0.0,
                 "sup_hubcap_edge_r": 0.0, "sup_hubcap_p": 2.0}

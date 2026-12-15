@@ -493,8 +493,12 @@ def build_axle(sd: SupportDesign, body_mm, x_axle, z_axle, R, y_inner, wheel_wid
     y_out = y_inner + wheel_width
     y_disc = y_inner + sd.disc_recess_mm
     y_bear = y_inner + 0.5 * (hub_mm[0] + hub_mm[1])
-    y_tip = y_out - (cap_t + max(0.0, float(sd.hubcap_recess_mm)) if has_cap else 0.0)
-    y_tip = max(y_tip, y_bear + bsm.BEARING_W_MM / 2.0 + 0.5)
+    y_bear_end = y_bear + bsm.BEARING_W_MM / 2.0 + 0.5
+    if has_cap:
+        y_tip = max(y_out - (cap_t + max(0.0, float(sd.hubcap_recess_mm))), y_bear_end)
+    else:
+        # No hubcap (bare open wheel): terminate axle stub cleanly right past the bearing (no wasted pin)
+        y_tip = y_bear_end
 
     # the body near this axle
     half = R + 2.0
