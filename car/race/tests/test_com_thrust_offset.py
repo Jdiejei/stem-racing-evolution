@@ -13,8 +13,9 @@ def test_factor_shape():
     assert abs(C.factor(C.DZ_REF_MM)[0] - 1.0) < 1e-12
     lo, hi = C.DZ_RANGE_MM
     ratio = C.factor(hi)[0] / C.factor(lo)[0]
-    study = C.DIGITISED_T_S[-1] / C.DIGITISED_T_S[0]
-    assert abs(ratio - study) < 0.01                       # the line spans the study's +15.7 % within 1 %
+    den = C._A + C._B * C.DZ_REF_MM
+    expected = (1.0 + C.WEIGHT * ((C._A + C._B * hi) / den - 1.0)) / (1.0 + C.WEIGHT * ((C._A + C._B * lo) / den - 1.0))
+    assert abs(ratio - expected) < 1e-12                   # exact WEIGHT-scaled span across [lo, hi]
     assert C.factor(lo - 3)[0] == C.factor(lo)[0] and C.factor(lo - 3)[1] == 0.0   # no extrapolation inside [-lo, lo]
     assert C.factor(hi + 3)[0] == C.factor(hi)[0] and C.factor(hi + 3)[1] == 0.0
     # F09: COM above thrust line (dz < 0) is penalized symmetrically, not given the max speed bonus

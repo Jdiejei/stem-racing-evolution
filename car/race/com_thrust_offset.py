@@ -40,6 +40,10 @@ DIGITISED_T_S = (4.24, 4.27, 4.30, 4.34, 4.385, 4.435, 4.495, 4.52, 4.58, 4.635,
                  4.84, 4.905)
 DZ_RANGE_MM = (2.5, 10.0)
 DZ_REF_MM = 7.7
+# 2026-12-15 (owner): exact physics transfer from the 4.24-4.905 s 8 g CO2 test jig (inverted m_study = 411.78 g,
+# fitted d(mu)/d(dz) = +0.003638 / mm across all 17 points, R^2 = 0.9761) onto a 48.2 g (~1.0 s) competition car:
+# gives dT/d(dz) = 0.537 ms/mm (0.0587 %/mm vs. raw study 1.945 %/mm -> WEIGHT = 0.0302).
+WEIGHT = 0.0302
 
 _B, _A = np.polyfit(np.asarray(DIGITISED_DZ_MM), np.asarray(DIGITISED_T_S), 1)
 
@@ -47,7 +51,7 @@ _B, _A = np.polyfit(np.asarray(DIGITISED_DZ_MM), np.asarray(DIGITISED_T_S), 1)
 def factor(dz_mm: float) -> tuple[float, float]:
     """(f, df/d dz per mm) at a COM-to-thrust distance dz (mm, thrust above COM positive).
     F09: clip |dz_mm| symmetrically so a COM rising ABOVE the thrust line (dz < 0) is penalized
-    symmetrically rather than receiving the maximum -10.1% speed bonus."""
+    symmetrically rather than receiving the maximum speed bonus."""
     if not ENABLED:
         return 1.0, 0.0
     lo, hi = DZ_RANGE_MM
@@ -56,4 +60,6 @@ def factor(dz_mm: float) -> tuple[float, float]:
     d = min(max(ad, lo), hi)
     den = _A + _B * DZ_REF_MM
     sgn = 1.0 if dz_mm >= 0.0 else -1.0
-    return float((_A + _B * d) / den), float((_B / den) * sgn if inside else 0.0)
+    f_raw = (_A + _B * d) / den
+    df_raw = (_B / den) * sgn if inside else 0.0
+    return float(1.0 + WEIGHT * (f_raw - 1.0)), float(WEIGHT * df_raw)
