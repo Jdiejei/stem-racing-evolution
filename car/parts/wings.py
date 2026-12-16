@@ -40,15 +40,31 @@ import component_contract as cc
 def naca4(chord_mm: float, t_frac: float, camber: float = 0.0, camber_pos: float = 0.4,
           n: int = 41, te_mm: float = 0.0) -> np.ndarray:
     """Closed NACA 4-digit section, (x, z) in mm, x from 0 (LE) to chord (TE). When te_mm > 0, closes the
-    trailing edge with a smooth semicircular fillet of diameter te_mm (no flat rectangular cut)."""
+    trailing edge with a G1 tangent-continuous circular-arc fillet of thickness te_mm (no flat cut or kink)."""
     r_te = 0.5 * float(te_mm)
-    c_body = max(chord_mm - r_te, 0.5 * chord_mm) if r_te > 0 else chord_mm
     beta = np.linspace(0, math.pi, n)
     x = 0.5 * (1 - np.cos(beta))                       # cosine spacing
-    yt = 5 * t_frac * (0.2969 * np.sqrt(x) - 0.1260 * x - 0.3516 * x**2
-                       + 0.2843 * x**3 - 0.1036 * x**4)
-    yt_mm = yt * c_body + r_te * x
-    x_mm = x * c_body
+    yt0 = 5 * t_frac * (0.2969 * np.sqrt(x) - 0.1260 * x - 0.3516 * x**2
+                        + 0.2843 * x**3 - 0.1036 * x**4)
+    if r_te > 0:
+        c_body = chord_mm - r_te
+        for _ in range(4):
+            yt_mm = yt0 * c_body + r_te * x
+            x_mm = x * c_body
+            s = max(0.0, -(yt_mm[-1] - yt_mm[-2]) / max(x_mm[-1] - x_mm[-2], 1e-9))
+            x_c = c_body - r_te * s
+            R = r_te * math.hypot(1.0, s)
+            c_body *= chord_mm / max(x_c + R, 1e-9)
+        yt_mm = yt0 * c_body + r_te * x
+        x_mm = x * c_body
+        s = max(0.0, -(yt_mm[-1] - yt_mm[-2]) / max(x_mm[-1] - x_mm[-2], 1e-9))
+        x_c = c_body - r_te * s
+        R = r_te * math.hypot(1.0, s)
+        alpha = math.atan2(r_te, c_body - x_c)
+    else:
+        c_body = chord_mm
+        yt_mm = yt0 * c_body
+        x_mm = x * c_body
     if camber > 0:
         p = camber_pos
         yc = np.where(x < p, camber / p**2 * (2 * p * x - x**2),
@@ -58,9 +74,8 @@ def naca4(chord_mm: float, t_frac: float, camber: float = 0.0, camber_pos: float
     upper = np.c_[x_mm, yc + yt_mm]
     lower = np.c_[x_mm, yc - yt_mm][::-1][(0 if r_te > 0 else 1):-1]
     if r_te > 0:
-        # Clockwise loop: LE -> TE_top -> TE_arc (top->tip->bottom) -> TE_bottom -> LE
-        ang = np.linspace(0.5 * math.pi, -0.5 * math.pi, 9)[1:-1]
-        te_arc = np.c_[c_body + r_te * np.cos(ang), r_te * np.sin(ang)]
+        ang = np.linspace(alpha, -alpha, 11)[1:-1]
+        te_arc = np.c_[x_c + R * np.cos(ang), R * np.sin(ang)]
         return np.vstack([upper, te_arc, lower])
     return np.vstack([upper, lower])
 

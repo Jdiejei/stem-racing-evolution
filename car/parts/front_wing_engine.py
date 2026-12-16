@@ -92,22 +92,33 @@ def params_dict(d: FrontWingDesign) -> dict:
 
 
 def naca00(chord, t_frac=T_FRAC, n=48):
-    """Closed symmetric NACA 4-digit section (x from 0 at the LE to chord, z), anticlockwise, with a smooth
-    semicircular filleted trailing edge of diameter BUILD_WALL_MM (0.8 mm)."""
+    """Closed symmetric NACA 4-digit section (x from 0 at the LE to chord, z), anticlockwise, with a G1
+    tangent-continuous circular-arc filleted trailing edge of thickness BUILD_WALL_MM (0.8 mm)."""
     r_te = 0.5 * cc.BUILD_WALL_MM
-    c_body = max(chord - r_te, 0.5 * chord)
     beta = np.linspace(0.0, math.pi, n)
     xc = 0.5 * (1 - np.cos(beta))
-    yt = 5 * t_frac * (0.2969 * np.sqrt(xc) - 0.1260 * xc - 0.3516 * xc ** 2 + 0.2843 * xc ** 3 - 0.1036 * xc ** 4)
-    yt_mm = yt * c_body + r_te * xc               # reaches +r_te smoothly at x = c_body
+    yt0 = 5 * t_frac * (0.2969 * np.sqrt(xc) - 0.1260 * xc - 0.3516 * xc ** 2 + 0.2843 * xc ** 3 - 0.1036 * xc ** 4)
+    # Solve c_body so the G1 tangent-continuous circular arc at (c_body, r_te) ends at x_tip == chord
+    c_body = chord - r_te
+    for _ in range(4):
+        yt_mm = yt0 * c_body + r_te * xc
+        x_mm = xc * c_body
+        s = max(0.0, -(yt_mm[-1] - yt_mm[-2]) / max(x_mm[-1] - x_mm[-2], 1e-9))
+        x_c = c_body - r_te * s
+        R = r_te * math.hypot(1.0, s)
+        x_tip = x_c + R
+        c_body *= chord / max(x_tip, 1e-9)
+    yt_mm = yt0 * c_body + r_te * xc
     x_mm = xc * c_body
-    # Semicircular TE fillet arc centered at (c_body, 0) from angle -pi/2 (bottom) -> 0 (tip) -> +pi/2 (top)
-    # Loop is anticlockwise: TE_top -> LE -> TE_bot -> TE_arc (excluding endpoints already on upper/lower)
-    ang = np.linspace(-0.5 * math.pi, 0.5 * math.pi, 9)[1:-1]
-    te_arc = np.c_[c_body + r_te * np.cos(ang), r_te * np.sin(ang)]
+    s = max(0.0, -(yt_mm[-1] - yt_mm[-2]) / max(x_mm[-1] - x_mm[-2], 1e-9))
+    x_c = c_body - r_te * s
+    R = r_te * math.hypot(1.0, s)
+    alpha = math.atan2(r_te, c_body - x_c)
+    ang = np.linspace(-alpha, alpha, 11)[1:-1]
+    te_arc = np.c_[x_c + R * np.cos(ang), R * np.sin(ang)]
     upper = np.c_[x_mm[::-1], yt_mm[::-1]]
     lower = np.c_[x_mm[1:], -yt_mm[1:]]
-    return np.vstack([upper, lower, te_arc])      # TE (top) -> LE -> TE (bottom) -> rounded TE arc: anticlockwise
+    return np.vstack([upper, lower, te_arc])      # TE (top) -> LE -> TE (bottom) -> G1 rounded TE arc: anticlockwise
 
 
 def _thickness_of(P):
