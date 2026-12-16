@@ -65,10 +65,10 @@ MOMENT_REFERENCE_POINT_M: tuple[float, float, float] = (0.0, 0.0, 0.0)
 
 # One source for the two unmeasured objective inputs (2026-09-25). Callers used
 # mu 0.4 / 0.02 / 0.010 and wheel MOI 1e-6 / 1e-7 for the same car.
-#   DEFAULT_WHEEL_MOI_KG_M2: v2 CAD wheels, mean of front 125.0 and rear 153.0
-#       g.mm2 at ABS 1.04 g/cm3 (rnd/wheels). Part 4's designed wheel overrides.
+#   DEFAULT_WHEEL_MOI_KG_M2: 6-spoke organic resin wheels + MR63 bearing (owner 2026-12-16),
+#       mean of front 164.3 and rear 175.5 g.mm2 = 169.9 g.mm2. Part 4's designed wheel overrides.
 #   DEFAULT_ROLLING_MU: PLACEHOLDER. Replace with a coast-down fit.
-DEFAULT_WHEEL_MOI_KG_M2: float = 1.39e-7
+DEFAULT_WHEEL_MOI_KG_M2: float = 1.699e-7
 DEFAULT_ROLLING_MU: float = 0.010
 
 # time_coefficient is FROZEN. It must never be exposed as a callable

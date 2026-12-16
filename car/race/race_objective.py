@@ -95,7 +95,7 @@ N_WHEELS = 4
 # the wheel actually being run. It divides the rotational inertia term in
 # m_eff, so an oversized radius understates how much the wheels resist
 # spinning up. Must stay equal to geometry_contract.R_WHEEL_M.
-R_WHEEL = 0.01413
+R_WHEEL = 0.01410
 
 # CENTRE OF MASS (2026-11-09). The placeholder COM penalties are gone; the COM
 # now acts through physics (pitch_balance.py): wheel and tether-guide loads from

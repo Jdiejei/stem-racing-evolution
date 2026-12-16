@@ -122,14 +122,11 @@ N_WHEELS:  int   = 4
 # T7.5's 28.0-32.0 mm. Was 0.015, a round number nobody had checked against
 # the part, and 0.87 mm too big -- it set the axle height, the wheel-disc
 # clearance cylinders and the T7.9 zone extents, all slightly wide.
-R_WHEEL_M: float = 0.01413        # 14.13 mm radius, measured
+R_WHEEL_M: float = 0.01410        # 14.10 mm radius (28.20 mm dia, 6-spoke organic resin wheels, owner 2026-12-16)
 
-# Rotational inertia of ONE wheel about its axle, mean of the v2 CAD front
-# (125.0 g.mm2) and rear (153.0 g.mm2) wheels at ABS 1.04 g/cm3, computed from
-# the closed CAD meshes (rnd/wheels, 2026-09-25). The race objective prices it
-# as N*I/r^2 of effective mass. Defaults of 1e-6 found elsewhere were 7x high
-# (+20 g of phantom mass). Part 4 overrides it with the designed wheel.
-WHEEL_MOI_KG_M2: float = 1.39e-7
+# Rotational inertia of ONE wheel + 1x MR63 bearing about its axle: mean of front
+# (164.3 g.mm2) and rear (175.5 g.mm2) = 169.9 g.mm2 (owner 2026-12-16).
+WHEEL_MOI_KG_M2: float = 1.699e-7
 # Rolling/bearing coefficient: UNMEASURED placeholder, one value for every
 # caller (they previously disagreed 40x: 0.4 vs 0.010). Replace with a
 # coast-down fit.
@@ -199,8 +196,8 @@ HARDWARE_CLEARANCE_M:  float = HARDWARE_CLEARANCE_MM / 1000.0
 # T7.4.2's 17.0 mm rear minimum, each with a hair of margin. The v1 parts were
 # both 17.25 and the single constant matched; it no longer does, and using the
 # rear width for the front over-reserves 4 mm of lateral band per front wheel.
-FRONT_WHEEL_WIDTH_MM: float = 13.25
-REAR_WHEEL_WIDTH_MM:  float = 17.25
+FRONT_WHEEL_WIDTH_MM: float = 13.20
+REAR_WHEEL_WIDTH_MM:  float = 17.20
 FRONT_WHEEL_WIDTH_M:  float = FRONT_WHEEL_WIDTH_MM / 1000.0
 REAR_WHEEL_WIDTH_M:   float = REAR_WHEEL_WIDTH_MM / 1000.0
 # Kept as the REAR value for callers that still assume one width -- it is the

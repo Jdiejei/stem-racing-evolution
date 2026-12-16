@@ -16,7 +16,8 @@ from pathlib import Path
 import numpy as np
 
 # 3x6x2.5 mm miniature bearing (MR63 size): ~0.30 g, steel.
-BEARING_ID_MM, BEARING_OD_MM, BEARING_W_MM, BEARING_G = 3.0, 6.0, 2.5, 0.30
+BEARING_ID_MM, BEARING_OD_MM, BEARING_W_MM, BEARING_G, BEARING_I_GMM2 = 3.0, 6.0, 2.5, 0.32, 1.31
+WHEEL_RESIN_G_CM3 = 1.150    # engineering resin wheels (owner 2026-12-16)
 ABS_G_CM3 = 1.04             # the team prints ABS (team, 2026-11-14); generic ABS datasheet
 CAD = Path(__file__).resolve().parent.parent / "body" / "hardware_cad"
 
@@ -40,9 +41,7 @@ class MeasuredWheel:
 
     @property
     def inertia(self) -> float:
-        # the outer race and half the balls turn with the wheel
-        m_b = self.bearings * BEARING_G
-        return self.inertia_part_gmm2 + 0.45 * m_b * (BEARING_OD_MM / 2 - 0.4) ** 2
+        return self.inertia_part_gmm2 + self.bearings * BEARING_I_GMM2
 
 
 def _seat_ring(m, ax):
@@ -76,7 +75,10 @@ def team_wheel_meshes() -> list:
         trimesh.repair.fix_normals(m)
         ax = int(np.argmin(m.bounds[1] - m.bounds[0]))
         ring, bore_r, hub_len = _seat_ring(m, ax)
-        out.append((trimesh.boolean.union([m, ring], engine="manifold"), ax, bore_r, hub_len))
+        if bore_r <= BEARING_OD_MM / 2 + 0.05:
+            out.append((m, ax, bore_r, hub_len))
+        else:
+            out.append((trimesh.boolean.union([m, ring], engine="manifold"), ax, bore_r, hub_len))
     return out
 
 
@@ -102,7 +104,7 @@ def design(name: str = "team_stl") -> tuple:
     if name != "team_stl":
         raise ValueError(f"unknown wheel design {name!r}; the wheels are the team's STLs")
     out = []
-    rho = ABS_G_CM3 * 1e-3                       # g/mm3
+    rho = WHEEL_RESIN_G_CM3 * 1e-3               # g/mm3 (engineering resin wheels, owner 2026-12-16)
     for seated, ax, _bore, _len in team_wheel_meshes():
         ext = seated.bounds[1] - seated.bounds[0]
         mc = seated.copy()
