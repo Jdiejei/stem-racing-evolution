@@ -256,28 +256,22 @@ def seed_hubcap(rng, archetype=None):
 
 
 HUBCAP_ARCHETYPES = ("no_hubcap", "full_diameter", "small_boss", "dished_aero", "domed_spinner", "free_radius")
-AIRFOIL_ARCHETYPES = ("0015", "0018", "0024", "2415", "4415", "-2415", "-4418", "free_naca")
+AIRFOIL_ARCHETYPES = ("0015", "0018", "0021", "0024", "0028", "0032", "free_00xx")
 
 
 def seed_airfoil(rng, prefix="fw", archetype=None):
-    """Diverse legal NACA 4-digit wing airfoil archetypes (>= 0015, thickness clamped to 2-6 mm at build; owner 2026-12-16)."""
+    """Diverse legal symmetric NACA 00xx wing airfoil archetypes (>= 0015, camber=0, thickness clamped to 2-6 mm at build; owner 2026-12-16)."""
     kind = archetype or AIRFOIL_ARCHETYPES[int(rng.integers(len(AIRFOIL_ARCHETYPES)))]
     presets = {
-        "0015": (0.15, 0.0, 0.4),
-        "0018": (0.18, 0.0, 0.4),
-        "0024": (0.24, 0.0, 0.4),
-        "2415": (0.15, 0.02, 0.4),
-        "4415": (0.15, 0.04, 0.4),
-        "-2415": (0.15, -0.02, 0.4),
-        "-4418": (0.18, -0.04, 0.4),
+        "0015": 0.15,
+        "0018": 0.18,
+        "0021": 0.21,
+        "0024": 0.24,
+        "0028": 0.28,
+        "0032": 0.32,
     }
-    if kind in presets:
-        tf, m, p = presets[kind]
-    else:
-        tf = round(float(rng.uniform(0.15, 0.32)), 4)
-        m = round(float(rng.uniform(-0.08, 0.08)), 4)
-        p = round(float(rng.uniform(0.2, 0.6)), 4)
-    return {f"{prefix}_t_frac": tf, f"{prefix}_camber": m, f"{prefix}_camber_pos": p}
+    tf = presets[kind] if kind in presets else round(float(rng.uniform(0.15, 0.35)), 4)
+    return {f"{prefix}_t_frac": tf}
 
 
 def seed_shape(gen, rng, evo=None):

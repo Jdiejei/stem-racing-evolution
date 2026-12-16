@@ -142,12 +142,11 @@ def tip_t(d):
 
 
 def section_at(d, y):
-    """evo_patches W1: the section at span position y, (x from its LE, z about its chord line): NACA 4-digit (>= 0015)
-    with the local chord and thickness, camber of either sign, chord line level."""
+    """evo_patches W1: symmetric NACA 00xx section (>= 0015, camber=0, owner 2026-12-16) at span y."""
     import wings as wg
     _dx, _dz, c, t = span_shape(d, y)
     c, t = float(c), float(t)
-    m = float(np.clip(getattr(d, "camber", 0.0), -0.08, 0.08))
+    m = 0.0                                                         # symmetric NACA 00xx only (owner 2026-12-16)
     tf = t / c
     P = None
     for _ in range(3):
@@ -273,8 +272,8 @@ def _build_at(d: RearWingDesign, body_half_m, x_front_mm, W_mm, wheel_rear, clea
     # evo_patches W1/W2: the shape numbers clipped to the rules, and the whole span placed (not the root alone)
     hs = float(max(hs, cc.REAR_SPAN_MIN / 2 + 0.6))                     # W4: 2 x (hs - 0.35) >= 50.5
     d = dataclasses.replace(d, half_span_mm=hs, chord_mm=chord, t_mm=t, t_frac=tf,
-                            camber=float(np.clip(getattr(d, "camber", 0.0), -0.08, 0.08)), tip_t_ratio=1.0,
-                            camber_pos=float(np.clip(getattr(d, "camber_pos", 0.4), 0.2, 0.6)),
+                            camber=0.0, tip_t_ratio=1.0,                  # symmetric NACA 00xx only (owner 2026-12-16)
+                            camber_pos=0.4,
                             rise_mm=float(np.clip(getattr(d, "rise_mm", 0.0), -13.5, 13.5)),
                             sweep_mm=float(np.clip(getattr(d, "sweep_mm", 0.0), -15.0, 15.0)))
 

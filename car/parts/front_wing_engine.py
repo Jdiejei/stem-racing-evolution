@@ -115,25 +115,18 @@ def _thickness_of(P):
 
 
 def section(d: FrontWingDesign) -> np.ndarray:
-    """Closed NACA 4-digit section (>= 0015, owner 2026-12-16) with thickness clamped inside T8.6.3 [2.3, 5.7] mm."""
+    """Closed symmetric NACA 00xx section (>= 0015, camber=0, owner 2026-12-16) with thickness clamped to [2.3, 5.7] mm."""
     c = float(d.chord_mm)
     tf_req = max(T_FRAC, float(getattr(d, "t_frac", T_FRAC)))
     t_target = float(np.clip(tf_req * c, cc.WING_THICK_MIN + MARGIN_MM, cc.WING_THICK_MAX - MARGIN_MM))
-    m = float(np.clip(getattr(d, "camber", 0.0), -0.08, 0.08))
-    p = float(np.clip(getattr(d, "camber_pos", 0.4), 0.2, 0.6))
-    if abs(m) < 1e-6 and abs(t_target / c - T_FRAC) < 1e-6:
-        return naca00(c, T_FRAC)
-    import wings as wg
     tf = t_target / c
     P = None
     for _ in range(3):
-        P = wg.naca4(c, tf, abs(m), p, te_mm=cc.BUILD_WALL_MM)
+        P = naca00(c, tf)
         th = _thickness_of(P)
         if th <= 0 or abs(th - t_target) < 1e-3:
             break
         tf *= t_target / th
-    if m < 0:
-        P = (P * np.array([1.0, -1.0]))[::-1]
     return P
 
 
