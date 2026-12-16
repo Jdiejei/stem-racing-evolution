@@ -39,23 +39,30 @@ import component_contract as cc
 
 def naca4(chord_mm: float, t_frac: float, camber: float = 0.0, camber_pos: float = 0.4,
           n: int = 41, te_mm: float = 0.0) -> np.ndarray:
-    """Closed NACA 4-digit section, (x, z) in mm, x from 0 (LE) to chord (TE). te_mm: a blunt
-    trailing edge this thick (the print minimum), added linearly from nothing at the LE."""
+    """Closed NACA 4-digit section, (x, z) in mm, x from 0 (LE) to chord (TE). When te_mm > 0, closes the
+    trailing edge with a smooth semicircular fillet of diameter te_mm (no flat rectangular cut)."""
+    r_te = 0.5 * float(te_mm)
+    c_body = max(chord_mm - r_te, 0.5 * chord_mm) if r_te > 0 else chord_mm
     beta = np.linspace(0, math.pi, n)
     x = 0.5 * (1 - np.cos(beta))                       # cosine spacing
     yt = 5 * t_frac * (0.2969 * np.sqrt(x) - 0.1260 * x - 0.3516 * x**2
                        + 0.2843 * x**3 - 0.1036 * x**4)
-    yt = yt + 0.5 * (te_mm / chord_mm) * x
+    yt_mm = yt * c_body + r_te * x
+    x_mm = x * c_body
     if camber > 0:
         p = camber_pos
         yc = np.where(x < p, camber / p**2 * (2 * p * x - x**2),
-                      camber / (1 - p) ** 2 * ((1 - 2 * p) + 2 * p * x - x**2))
+                      camber / (1 - p) ** 2 * ((1 - 2 * p) + 2 * p * x - x**2)) * c_body
     else:
-        yc = np.zeros_like(x)
-    upper = np.c_[x, yc + yt]
-    # The lower surface back from the TE: with a blunt TE its own TE point closes the edge.
-    lower = np.c_[x, yc - yt][::-1][(0 if te_mm > 0 else 1):-1]
-    return np.vstack([upper, lower]) * chord_mm
+        yc = np.zeros_like(x_mm)
+    upper = np.c_[x_mm, yc + yt_mm]
+    lower = np.c_[x_mm, yc - yt_mm][::-1][(0 if r_te > 0 else 1):-1]
+    if r_te > 0:
+        # Clockwise loop: LE -> TE_top -> TE_arc (top->tip->bottom) -> TE_bottom -> LE
+        ang = np.linspace(0.5 * math.pi, -0.5 * math.pi, 9)[1:-1]
+        te_arc = np.c_[c_body + r_te * np.cos(ang), r_te * np.sin(ang)]
+        return np.vstack([upper, te_arc, lower])
+    return np.vstack([upper, lower])
 
 
 def extrude_section(section_xz_mm: np.ndarray, y0_mm: float, y1_mm: float,
