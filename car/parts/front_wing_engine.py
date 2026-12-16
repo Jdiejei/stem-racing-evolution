@@ -98,7 +98,7 @@ def naca00(chord, t_frac=T_FRAC, n=48):
     xc = 0.5 * (1 - np.cos(beta))
     yt = 5 * t_frac * (0.2969 * np.sqrt(xc) - 0.1260 * xc - 0.3516 * xc ** 2 + 0.2843 * xc ** 3 - 0.1036 * xc ** 4)
     te = cc.BUILD_WALL_MM / 2 / chord
-    yt = np.maximum(yt, te * xc)                  # a printable trailing edge, never thinner than the wall
+    yt = yt + te * xc                             # smooth printable 0.8 mm trailing edge (matches wings.naca4, zero kink)
     upper = np.c_[xc[::-1], yt[::-1]]
     lower = np.c_[xc[1:-1], -yt[1:-1]]
     return np.vstack([upper, lower]) * chord     # TE (top) -> LE -> TE (bottom): anticlockwise in (x, z)
