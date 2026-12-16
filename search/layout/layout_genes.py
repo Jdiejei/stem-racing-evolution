@@ -235,11 +235,14 @@ def _supports(v, prefix, n):
 
 
 def front_wing_design(v=None) -> dict:
-    """front_wing_engine.FrontWingDesign's numbers (straight; its loft supports) from parameter values."""
+    """front_wing_engine.FrontWingDesign's numbers (straight; NACA 4-digit >= 0015; loft supports)."""
     v = v or {p["name"]: p["value"] for p in PARAMS}
     return dict(pieces=2 if float(v["fw_pieces"]) >= 0.5 else 1, chord_mm=float(v["fw_chord"]),
                 te_gap_mm=float(v["fw_te_gap"]), z_mm=float(v["fw_z"]), tip_y_mm=float(v["fw_tip_y"]),
                 root_y_mm=float(v["fw_root_y"]),
+                t_frac=float(v.get("fw_t_frac", 0.15)),
+                camber=float(v.get("fw_camber", 0.0)),
+                camber_pos=float(v.get("fw_camber_pos", 0.4)),
                 support=_strut(v, "fwsup"))
 
 
@@ -247,11 +250,12 @@ N_FW_STRUTS = 2
 
 
 def rear_wing_design(v=None) -> dict:
-    """rear_wing_engine.RearWingDesign's numbers (straight; its loft supports) from parameter values."""
+    """rear_wing_engine.RearWingDesign's numbers (straight; NACA 4-digit >= 0015; loft supports)."""
     v = v or {p["name"]: p["value"] for p in PARAMS}
     return dict(chord_mm=float(v["rw_chord"]), t_mm=float(v["rw_t"]), half_span_mm=float(v["rw_half_span"]),
                 x_le_mm=float(v["rw_x_le"]), lift_mm=float(v["rw_lift"]),
                 # evo_patches/rear_wing_shape.py W6: the shape along the span (AoA stays 0)
+                t_frac=float(v.get("rw_t_frac", 0.15)),
                 camber=float(v.get("rw_camber", 0.0)), camber_pos=float(v.get("rw_camber_pos", 0.4)),
                 rise_mm=float(v.get("rw_rise", 0.0)), rise_p=float(v.get("rw_rise_p", 2.0)),
                 sweep_mm=float(v.get("rw_sweep", 0.0)), sweep_p=float(v.get("rw_sweep_p", 1.0)),

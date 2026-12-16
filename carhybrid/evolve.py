@@ -766,7 +766,20 @@ def init(campaign, kinds=("surfaces", "levelset"), seeds=8, gens=12, jobs=20, se
         for j in range(seeds):
             gen = GENERATORS[j % len(GENERATORS)]
             lays = S.get("layouts") or []
-            g = GN.seed(kind, gen, rng, genes=lays[j % len(lays)] if lays else None)   # BO-1 / BO-2: the BO's layouts
+            if lays:
+                base_lay = np.asarray(lays[j % len(lays)], float)
+                # Keep first round of BO layouts exact; diversify positioning/layouts on extra seeds (owner 2026-12-16)
+                if j >= len(lays) and not S["freeze_layout"]:
+                    base_lay = np.clip(base_lay + rng.normal(0.0, 0.15, len(base_lay)), 0.0, 1.0)
+                g_genes = [round(float(v), 6) for v in base_lay]
+            else:
+                g_genes = None
+            g = GN.seed(kind, gen, rng, genes=g_genes)
+            # Stratify hubcap + front/rear NACA (>= 0015) wing archetypes across g0 (keep first team seed as pure anchor)
+            if g.get("shape") and not (gen == "team" and j < len(GENERATORS)):
+                g["shape"].update(GN.seed_hubcap(rng, archetype=GN.HUBCAP_ARCHETYPES[j % len(GN.HUBCAP_ARCHETYPES)]))
+                g["shape"].update(GN.seed_airfoil(rng, "fw", archetype=GN.AIRFOIL_ARCHETYPES[j % len(GN.AIRFOIL_ARCHETYPES)]))
+                g["shape"].update(GN.seed_airfoil(rng, "rw", archetype=GN.AIRFOIL_ARCHETYPES[(j + 3) % len(GN.AIRFOIL_ARCHETYPES)]))
             gid = add_design(S, g, 0, kind)
             cases.append(score_case(S, batch, gid, j % 4, screen=False))
             if int(frames) >= 2:

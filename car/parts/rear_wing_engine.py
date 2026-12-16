@@ -77,8 +77,9 @@ class RearWingDesign:
     x_le_mm: float = 3.5        # leading edge behind Ref B
     lift_mm: float = 0.0        # above the lowest height T9.6 and T9.7 allow
     # evo_patches/rear_wing_shape.py W1: the shape along the span (every section's chord line level: AoA 0)
-    camber: float = 0.0         # NACA camber, fraction of chord: + lifts, - presses down
-    camber_pos: float = 0.4     # where the camber peaks, share of the chord
+    t_frac: float = T_C         # NACA 4-digit thickness fraction (>= 0.15, clamped to T9.5.3 [2.3, 5.7] mm)
+    camber: float = 0.0         # NACA camber, fraction of chord: + lifts, - presses down (-0.08..+0.08)
+    camber_pos: float = 0.4     # where the camber peaks, share of the chord (0.2..0.6)
     rise_mm: float = 0.0        # the tip's height above the root (- droops): T9.5.4
     rise_p: float = 2.0         # how the height runs out to the tip: s^rise_p
     sweep_mm: float = 0.0       # the tip's leading edge behind the root's (- forward)
@@ -115,6 +116,11 @@ def section(d: RearWingDesign) -> np.ndarray:
     return P
 
 
+def _section_t(d, c):
+    tf = max(T_C, float(getattr(d, "t_frac", T_C)))
+    return np.clip(tf * c, cc.WING_THICK_MIN + MARGIN_MM, cc.WING_THICK_MAX - MARGIN_MM)
+
+
 def span_shape(d, y):
     """evo_patches W1: (dx, dz, chord, t) of the section at span position y (mm, |y| used): the leading edge's and
     the chord line's offsets from the root's, the local chord and thickness."""
@@ -123,7 +129,7 @@ def span_shape(d, y):
     dx = float(d.sweep_mm) * s ** max(float(d.sweep_p), 0.5)
     dz = float(d.rise_mm) * s ** max(float(d.rise_p), 0.5)
     c = d.chord_mm + (tip_chord(d) - d.chord_mm) * s
-    t = T_C * c                                                     # NACA 0015 at every section (owner 2026-11-28)
+    t = _section_t(d, c)                                            # NACA >= 0015 clamped to T9.5.3 (owner 2026-12-16)
     return dx, dz, c, t
 
 
@@ -132,16 +138,16 @@ def tip_chord(d):
 
 
 def tip_t(d):
-    return T_C * tip_chord(d)                                      # NACA 0015 (owner 2026-11-28); tip_t_ratio unused
+    return float(_section_t(d, tip_chord(d)))
 
 
 def section_at(d, y):
-    """evo_patches W1: the section at span position y, (x from its LE, z about its chord line): NACA 4-digit with the
-    local chord and thickness, camber of either sign, chord line level."""
+    """evo_patches W1: the section at span position y, (x from its LE, z about its chord line): NACA 4-digit (>= 0015)
+    with the local chord and thickness, camber of either sign, chord line level."""
     import wings as wg
     _dx, _dz, c, t = span_shape(d, y)
     c, t = float(c), float(t)
-    m = 0.0                                                         # NACA 0015: no camber (owner 2026-11-28)
+    m = float(np.clip(getattr(d, "camber", 0.0), -0.08, 0.08))
     tf = t / c
     P = None
     for _ in range(3):
@@ -261,12 +267,13 @@ def _build_at(d: RearWingDesign, body_half_m, x_front_mm, W_mm, wheel_rear, clea
     body_back = float(body.bounds[1, 0])
     x_aft_max = min(ref_b + cc.REAR_OVERHANG_MAX, body_back) - MARGIN_MM
     chord = float(np.clip(min(chord, x_aft_max - ref_b - MARGIN_MM - 0.05), cc.REAR_CHORD_MIN + MARGIN_MM, cc.REAR_CHORD_MAX - MARGIN_MM))
-    t = T_C * chord                                                 # NACA 0015 at the root as everywhere
+    tf = float(np.clip(getattr(d, "t_frac", T_C), T_C, 0.35))
+    t = float(np.clip(tf * chord, cc.WING_THICK_MIN + MARGIN_MM, cc.WING_THICK_MAX - MARGIN_MM))
     info["x_aft_max_mm"] = x_aft_max
     # evo_patches W1/W2: the shape numbers clipped to the rules, and the whole span placed (not the root alone)
     hs = float(max(hs, cc.REAR_SPAN_MIN / 2 + 0.6))                     # W4: 2 x (hs - 0.35) >= 50.5
-    d = dataclasses.replace(d, half_span_mm=hs, chord_mm=chord, t_mm=t,
-                            camber=0.0, tip_t_ratio=1.0,                  # NACA 0015, no camber (owner)
+    d = dataclasses.replace(d, half_span_mm=hs, chord_mm=chord, t_mm=t, t_frac=tf,
+                            camber=float(np.clip(getattr(d, "camber", 0.0), -0.08, 0.08)), tip_t_ratio=1.0,
                             camber_pos=float(np.clip(getattr(d, "camber_pos", 0.4), 0.2, 0.6)),
                             rise_mm=float(np.clip(getattr(d, "rise_mm", 0.0), -13.5, 13.5)),
                             sweep_mm=float(np.clip(getattr(d, "sweep_mm", 0.0), -15.0, 15.0)))

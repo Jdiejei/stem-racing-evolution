@@ -66,13 +66,16 @@ class Support:
 
 @dataclass
 class FrontWingDesign:
-    """STRAIGHT (user 2026-11-23: no tilt, no angling): a level NACA 0015, square to the car."""
+    """STRAIGHT (user 2026-11-23: no tilt, no angling): a level NACA 4-digit section (>= 0015, owner 2026-12-16)."""
     pieces: int = 1                # 1 or 2
     chord_mm: float = 15.3         # T8.6.2 minimum + 0.3 for the print
     te_gap_mm: float = 6.0         # trailing edge this far ahead of Ref A (T8.7: >= 5 to the body)
     z_mm: float = 8.0              # chord line height
     tip_y_mm: float = 36.5         # tip: just outboard of the front wheel by default
     root_y_mm: float = 8.0         # two pieces: where each half starts (inside the support band)
+    t_frac: float = T_FRAC         # NACA 4-digit thickness fraction (>= 0.15, clamped to T8.6.3 [2.3, 5.7] mm)
+    camber: float = 0.0            # NACA camber fraction of chord (-0.08..+0.08; 0 = symmetric 00xx)
+    camber_pos: float = 0.4        # NACA camber peak position (0.2..0.6)
     support: Support = field(default_factory=Support)
 
 
@@ -101,6 +104,39 @@ def naca00(chord, t_frac=T_FRAC, n=48):
     return np.vstack([upper, lower]) * chord     # TE (top) -> LE -> TE (bottom): anticlockwise in (x, z)
 
 
+def _thickness_of(P):
+    """Largest vertical extent at one x (upper minus lower surface)."""
+    xs = np.linspace(P[:, 0].min(), P[:, 0].max(), 60)[1:-1]
+    n = len(P) // 2
+    up, lo = P[: n + 1], P[n:]
+    zu = np.interp(xs, up[:, 0], up[:, 1]) if up[0, 0] < up[-1, 0] else np.interp(xs, up[::-1, 0], up[::-1, 1])
+    zl = np.interp(xs, lo[:, 0], lo[:, 1]) if lo[0, 0] < lo[-1, 0] else np.interp(xs, lo[::-1, 0], lo[::-1, 1])
+    return float(np.max(zu - zl))
+
+
+def section(d: FrontWingDesign) -> np.ndarray:
+    """Closed NACA 4-digit section (>= 0015, owner 2026-12-16) with thickness clamped inside T8.6.3 [2.3, 5.7] mm."""
+    c = float(d.chord_mm)
+    tf_req = max(T_FRAC, float(getattr(d, "t_frac", T_FRAC)))
+    t_target = float(np.clip(tf_req * c, cc.WING_THICK_MIN + MARGIN_MM, cc.WING_THICK_MAX - MARGIN_MM))
+    m = float(np.clip(getattr(d, "camber", 0.0), -0.08, 0.08))
+    p = float(np.clip(getattr(d, "camber_pos", 0.4), 0.2, 0.6))
+    if abs(m) < 1e-6 and abs(t_target / c - T_FRAC) < 1e-6:
+        return naca00(c, T_FRAC)
+    import wings as wg
+    tf = t_target / c
+    P = None
+    for _ in range(3):
+        P = wg.naca4(c, tf, abs(m), p, te_mm=cc.BUILD_WALL_MM)
+        th = _thickness_of(P)
+        if th <= 0 or abs(th - t_target) < 1e-3:
+            break
+        tf *= t_target / th
+    if m < 0:
+        P = (P * np.array([1.0, -1.0]))[::-1]
+    return P
+
+
 def _loft(stations):
     import support_engine as se
     return se.loft_sections(stations)
@@ -108,7 +144,7 @@ def _loft(stations):
 
 def element(d: FrontWingDesign, y0, y1, x_le_root, z_root):
     """One straight wing element from y0 to y1 (y0 < y1) (manifold, mm)."""
-    sec = naca00(d.chord_mm)
+    sec = section(d)
     return _loft([(float(y), np.c_[x_le_root + sec[:, 0], z_root + sec[:, 1]]) for y in (y0, y1)])
 
 
@@ -368,7 +404,7 @@ def _build_once(d: FrontWingDesign, nose_half_m, x_front_mm, wheel, body_half_m=
     sp = d.support
     root_in_nose = d.pieces == 2 and nose.is_volume and bool(nose.contains(np.array([[x_le + 0.5 * d.chord_mm, y0 + 0.2, z]]))[0])
     if d.pieces == 2 and not root_in_nose:
-        sec = naca00(d.chord_mm)
+        sec = section(d)
         face_xz = np.c_[x_le + sec[:, 0], z + sec[:, 1]]
         face_pt = np.array([x_le + 0.5 * d.chord_mm, y0, z])
         Mnose = se._to_manifold(nose)
@@ -482,8 +518,9 @@ def measure(d, wing, pyl, nose, ref_a, wheel, body_half_m, info) -> dict:
     g["T8.6.1_fw_segment"] = seg - SEGMENT_MIN_MM if (seg_from > 0 or d.pieces == 2) else 2 * float(b[1, 1]) - 2 * SEGMENT_MIN_MM
     g["T8.6.2_fw_chord_min"] = d.chord_mm - 15.0
     g["T8.6.2_fw_chord_max"] = 25.0 - d.chord_mm
-    g["T8.6.3_fw_thickness_min"] = T_FRAC * d.chord_mm - 2.0
-    g["T8.6.3_fw_thickness_max"] = 6.0 - T_FRAC * d.chord_mm
+    th_fw = _thickness_of(section(d))
+    g["T8.6.3_fw_thickness_min"] = th_fw - 2.0
+    g["T8.6.3_fw_thickness_max"] = 6.0 - th_fw
     if pyl is not None:
         pb = pyl.bounds
         g["T8.5.1_fw_support_half_width"] = SUPPORT_BAND_MM - float(pb[1, 1])

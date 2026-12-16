@@ -255,15 +255,44 @@ def seed_hubcap(rng, archetype=None):
             "sup_hubcap_p": round(float(rng.uniform(1.2, 2.4)), 4)}
 
 
+HUBCAP_ARCHETYPES = ("no_hubcap", "full_diameter", "small_boss", "dished_aero", "domed_spinner", "free_radius")
+AIRFOIL_ARCHETYPES = ("0015", "0018", "0024", "2415", "4415", "-2415", "-4418", "free_naca")
+
+
+def seed_airfoil(rng, prefix="fw", archetype=None):
+    """Diverse legal NACA 4-digit wing airfoil archetypes (>= 0015, thickness clamped to 2-6 mm at build; owner 2026-12-16)."""
+    kind = archetype or AIRFOIL_ARCHETYPES[int(rng.integers(len(AIRFOIL_ARCHETYPES)))]
+    presets = {
+        "0015": (0.15, 0.0, 0.4),
+        "0018": (0.18, 0.0, 0.4),
+        "0024": (0.24, 0.0, 0.4),
+        "2415": (0.15, 0.02, 0.4),
+        "4415": (0.15, 0.04, 0.4),
+        "-2415": (0.15, -0.02, 0.4),
+        "-4418": (0.18, -0.04, 0.4),
+    }
+    if kind in presets:
+        tf, m, p = presets[kind]
+    else:
+        tf = round(float(rng.uniform(0.15, 0.32)), 4)
+        m = round(float(rng.uniform(-0.08, 0.08)), 4)
+        p = round(float(rng.uniform(0.2, 0.6)), 4)
+    return {f"{prefix}_t_frac": tf, f"{prefix}_camber": m, f"{prefix}_camber_pos": p}
+
+
 def seed_shape(gen, rng, evo=None):
     """A seed's shape numbers: the team seed keeps the team's values; every other seed draws each one uniformly in its
-    range, with diverse hubcap archetypes (no_hubcap, full_diameter, small_boss, dished_aero, domed_spinner)."""
+    range, with diverse hubcap archetypes and NACA 4-digit (>= 0015) front/rear wing airfoils."""
     S = shape_params(evo)
     if gen == "team":
         return {k: v for k, (lo, hi, v) in S.items()}
     out = {k: round(float(rng.uniform(lo, hi)), 6) for k, (lo, hi, v) in S.items()}
     if "sup_hubcap_r" in S:
         out.update(seed_hubcap(rng))
+    if "fw_t_frac" in S:
+        out.update(seed_airfoil(rng, "fw"))
+    if "rw_t_frac" in S:
+        out.update(seed_airfoil(rng, "rw"))
     return out
 
 
@@ -500,6 +529,10 @@ def mutate(g, rng, evo=None, p_layout=0.3, p_wing=0.3, strength=1.0, body_moves=
                                                     lo, hi)), 6)
         if "sup_hubcap_r" in S and rng.random() < 0.15:
             c["shape"].update(seed_hubcap(rng))
+        if "fw_t_frac" in S and rng.random() < 0.15:
+            c["shape"].update(seed_airfoil(rng, "fw"))
+        if "rw_t_frac" in S and rng.random() < 0.15:
+            c["shape"].update(seed_airfoil(rng, "rw"))
         ops.append("shape")
     if rng.random() < p_support:                               # the wings' supports as fields
         ops.append(_support_move(c, rng, evo))
