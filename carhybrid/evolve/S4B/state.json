@@ -60,7 +60,7 @@
  "bo_mode": "operator",
  "inheritance": "lamarck",
  "frames": 1,
- "gen": 2,
+ "gen": 3,
  "designs": {
   "L0001": {
    "id": "L0001",
@@ -106,9 +106,14 @@
    "car_g": 44.47855456781411,
    "race_mass_g": 69.35,
    "why": null,
-   "frontal_mm2": 2315.3125,
-   "channel_mm": 0.025,
-   "radius_mm": 0.5
+   "frontal_mm2": 2424.0625,
+   "channel_mm": 0.055,
+   "radius_mm": 0.5,
+   "grad": {
+    "grad_json": "carhybrid/results/evo_S4B_g2/evo_S4B_g2_L0001_g/grad.json",
+    "metric": "carhybrid/results/evo_S4B_g2/evo_S4B_g2_L0001_g/grad_metric.npz",
+    "gen": 2
+   }
   },
   "L0002": {
    "id": "L0002",
@@ -909,6 +914,13 @@
      "D20": 0.4892852740886354,
      "L20": 0.26879237151630464,
      "batch": "evo_S4B_g1"
+    },
+    "1": {
+     "T": 0.9680378059009795,
+     "se": 0.0003051808743290875,
+     "D20": 0.49821383062937225,
+     "L20": 0.29131497946662316,
+     "batch": "evo_S4B_g2"
     }
    },
    "status": "scored",
@@ -945,7 +957,7 @@
    "gen": 1,
    "genome": "carhybrid/evolve/S4B/genomes/L0024.json",
    "frames": {},
-   "status": "pending",
+   "status": "error",
    "fitback": {
     "kind": "levelset",
     "mirror": "half + cap-free shell",
@@ -973,6 +985,12 @@
    "errors": [
     {
      "batch": "evo_S4B_g1",
+     "k": "3",
+     "kind": "cfd",
+     "why": "CFD: score failed: solve: adj/part2-simulation/cfd_wrapper.py\", line 266, in run_half_car_cfd\n    _assert_watertight_stl(str(path))\n  File \"/home/runner/work/stem-racing-evolution/stem-racing-evolution/adj/part2-simulat"
+    },
+    {
+     "batch": "evo_S4B_g2",
      "k": "3",
      "kind": "cfd",
      "why": "CFD: score failed: solve: adj/part2-simulation/cfd_wrapper.py\", line 266, in run_half_car_cfd\n    _assert_watertight_stl(str(path))\n  File \"/home/runner/work/stem-racing-evolution/stem-racing-evolution/adj/part2-simulat"
@@ -1155,6 +1173,13 @@
      "D20": 0.4783542165102147,
      "L20": 0.20549275627737948,
      "batch": "evo_S4B_g1"
+    },
+    "0": {
+     "T": 0.9649823686108164,
+     "se": 0.00027804089494802385,
+     "D20": 0.4798370042688923,
+     "L20": 0.21130687430908132,
+     "batch": "evo_S4B_g2"
     }
    },
    "status": "scored",
@@ -1178,8 +1203,9 @@
    "car_g": 48.41619923928757,
    "race_mass_g": 69.56619923928757,
    "why": null,
-   "frontal_mm2": 2291.5625,
-   "channel_mm": 0.27
+   "frontal_mm2": 2291.5,
+   "channel_mm": 0.27,
+   "radius_mm": 0.5
   },
   "L0030": {
    "id": "L0030",
@@ -1560,8 +1586,38 @@
    ],
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0039.json",
-   "frames": {},
-   "status": "pending"
+   "frames": {
+    "2": {
+     "T": 0.9765670259444752,
+     "se": 0.00031519145822581616,
+     "D20": 0.5394397479086388,
+     "L20": 0.30929562181058873,
+     "batch": "evo_S4B_g2"
+    }
+   },
+   "status": "scored",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 225,
+     "frac_air": 0.0,
+     "median_phi": -3.1877,
+     "max_phi": -0.3286
+    },
+    "fit": {
+     "n": 7453,
+     "median_mm": 0.0659,
+     "p90_mm": 0.2992
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0039.given.json",
+   "legal": true,
+   "car_g": 46.37928211129694,
+   "race_mass_g": 69.35,
+   "why": null,
+   "frontal_mm2": 2492.1875,
+   "channel_mm": 0.05
   },
   "L0040": {
    "id": "L0040",
@@ -1572,8 +1628,38 @@
    ],
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0040.json",
-   "frames": {},
-   "status": "pending"
+   "frames": {
+    "1": {
+     "T": 0.9734402499294896,
+     "se": 0.0003134659464903073,
+     "D20": 0.5249065910565374,
+     "L20": 0.24415879285770622,
+     "batch": "evo_S4B_g2"
+    }
+   },
+   "status": "scored",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 198,
+     "frac_air": 0.0,
+     "median_phi": -3.1028,
+     "max_phi": -0.3801
+    },
+    "fit": {
+     "n": 7533,
+     "median_mm": 0.0667,
+     "p90_mm": 0.296
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0040.given.json",
+   "legal": true,
+   "car_g": 42.719311349870125,
+   "race_mass_g": 69.35,
+   "why": null,
+   "frontal_mm2": 2292.5,
+   "channel_mm": 0.04
   },
   "L0041": {
    "id": "L0041",
@@ -1584,8 +1670,38 @@
    ],
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0041.json",
-   "frames": {},
-   "status": "pending"
+   "frames": {
+    "3": {
+     "T": 0.9705734179864308,
+     "se": 0.00034608894692116505,
+     "D20": 0.5166694541230271,
+     "L20": 0.2732687144797147,
+     "batch": "evo_S4B_g2"
+    }
+   },
+   "status": "scored",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 210,
+     "frac_air": 0.0,
+     "median_phi": -3.3482,
+     "max_phi": -0.6894
+    },
+    "fit": {
+     "n": 7460,
+     "median_mm": 0.0676,
+     "p90_mm": 0.3543
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0041.given.json",
+   "legal": true,
+   "car_g": 45.29750152698514,
+   "race_mass_g": 69.35,
+   "why": null,
+   "frontal_mm2": 2421.1875,
+   "channel_mm": 0.055
   },
   "L0042": {
    "id": "L0042",
@@ -1596,8 +1712,38 @@
    ],
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0042.json",
-   "frames": {},
-   "status": "pending"
+   "frames": {
+    "1": {
+     "T": 0.9769760271835954,
+     "se": 0.00047810581517373856,
+     "D20": 0.5410420302548345,
+     "L20": 0.27831309996962533,
+     "batch": "evo_S4B_g2"
+    }
+   },
+   "status": "scored",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 183,
+     "frac_air": 0.0,
+     "median_phi": -3.2015,
+     "max_phi": -1.0489
+    },
+    "fit": {
+     "n": 7520,
+     "median_mm": 0.0834,
+     "p90_mm": 0.3551
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0042.given.json",
+   "legal": true,
+   "car_g": 41.77597533012982,
+   "race_mass_g": 69.35,
+   "why": null,
+   "frontal_mm2": 2354.0625,
+   "channel_mm": 0.08
   },
   "L0043": {
    "id": "L0043",
@@ -1609,7 +1755,33 @@
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0043.json",
    "frames": {},
-   "status": "pending"
+   "status": "illegal",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 214,
+     "frac_air": 0.0,
+     "median_phi": -3.452,
+     "max_phi": -0.6848
+    },
+    "fit": {
+     "n": 7382,
+     "median_mm": 0.0687,
+     "p90_mm": 0.3301
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0043.given.json",
+   "legal": false,
+   "car_g": 41.77824772723378,
+   "race_mass_g": 69.35,
+   "why": [
+    "P4.field_support_joined",
+    "P4.rw_supported",
+    "attached_rwing"
+   ],
+   "violation": 3,
+   "error": null
   },
   "L0044": {
    "id": "L0044",
@@ -1621,7 +1793,33 @@
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0044.json",
    "frames": {},
-   "status": "pending"
+   "status": "illegal",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 166,
+     "frac_air": 0.0,
+     "median_phi": -2.4456,
+     "max_phi": -0.5749
+    },
+    "fit": {
+     "n": 7632,
+     "median_mm": 0.0935,
+     "p90_mm": 0.3241
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0044.given.json",
+   "legal": false,
+   "car_g": 40.497237137836336,
+   "race_mass_g": 69.35,
+   "why": [
+    "P4.T8.7_fw_nose",
+    "T1.22_ballast_container_enclosed",
+    "T8.7_front_wing_clear_air_all_parts"
+   ],
+   "violation": 3,
+   "error": null
   },
   "L0045": {
    "id": "L0045",
@@ -1632,8 +1830,38 @@
    ],
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0045.json",
-   "frames": {},
-   "status": "pending"
+   "frames": {
+    "2": {
+     "T": 0.9671438616034226,
+     "se": 0.00013147890972574553,
+     "D20": 0.499001680662202,
+     "L20": 0.26664025077272635,
+     "batch": "evo_S4B_g2"
+    }
+   },
+   "status": "scored",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 203,
+     "frac_air": 0.0,
+     "median_phi": -3.3239,
+     "max_phi": -0.8964
+    },
+    "fit": {
+     "n": 7459,
+     "median_mm": 0.0647,
+     "p90_mm": 0.2981
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0045.given.json",
+   "legal": true,
+   "car_g": 44.65600604001873,
+   "race_mass_g": 69.35,
+   "why": null,
+   "frontal_mm2": 2362.5,
+   "channel_mm": 0.035
   },
   "L0046": {
    "id": "L0046",
@@ -1645,7 +1873,32 @@
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0046.json",
    "frames": {},
-   "status": "pending"
+   "status": "illegal",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 261,
+     "frac_air": 0.0,
+     "median_phi": -4.1698,
+     "max_phi": -0.6503
+    },
+    "fit": {
+     "n": 7408,
+     "median_mm": 0.067,
+     "p90_mm": 0.298
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0046.given.json",
+   "legal": false,
+   "car_g": 55.443714946175184,
+   "race_mass_g": 76.59371494617518,
+   "why": [
+    "T5.1_diameter_min",
+    "T5.5_chamber_clear"
+   ],
+   "violation": 2,
+   "error": null
   },
   "L0047": {
    "id": "L0047",
@@ -1657,7 +1910,31 @@
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0047.json",
    "frames": {},
-   "status": "pending"
+   "status": "illegal",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 214,
+     "frac_air": 0.0,
+     "median_phi": -3.4568,
+     "max_phi": -0.3918
+    },
+    "fit": {
+     "n": 7468,
+     "median_mm": 0.0685,
+     "p90_mm": 0.2956
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0047.given.json",
+   "legal": false,
+   "car_g": 46.45834780622555,
+   "race_mass_g": 69.35,
+   "why": [
+    "team_halo_walled"
+   ],
+   "violation": 1,
+   "error": null
   },
   "L0048": {
    "id": "L0048",
@@ -1668,8 +1945,38 @@
    ],
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0048.json",
-   "frames": {},
-   "status": "pending"
+   "frames": {
+    "2": {
+     "T": 0.9803769923467774,
+     "se": 0.00021161151912553054,
+     "D20": 0.5548666990822666,
+     "L20": 0.25178329239053304,
+     "batch": "evo_S4B_g2"
+    }
+   },
+   "status": "scored",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 185,
+     "frac_air": 0.0,
+     "median_phi": -3.1727,
+     "max_phi": -1.126
+    },
+    "fit": {
+     "n": 7566,
+     "median_mm": 0.0875,
+     "p90_mm": 0.3878
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0048.given.json",
+   "legal": true,
+   "car_g": 40.953385680134126,
+   "race_mass_g": 69.35,
+   "why": null,
+   "frontal_mm2": 2323.125,
+   "channel_mm": 0.075
   },
   "L0049": {
    "id": "L0049",
@@ -1680,8 +1987,38 @@
    ],
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0049.json",
-   "frames": {},
-   "status": "pending"
+   "frames": {
+    "1": {
+     "T": 0.9709931365143266,
+     "se": 0.00022519628472077673,
+     "D20": 0.5144323914866153,
+     "L20": 0.26153690241988037,
+     "batch": "evo_S4B_g2"
+    }
+   },
+   "status": "scored",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 185,
+     "frac_air": 0.0,
+     "median_phi": -3.1733,
+     "max_phi": -1.0672
+    },
+    "fit": {
+     "n": 7532,
+     "median_mm": 0.0707,
+     "p90_mm": 0.3498
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0049.given.json",
+   "legal": true,
+   "car_g": 41.98682039284986,
+   "race_mass_g": 69.35,
+   "why": null,
+   "frontal_mm2": 2245.9375,
+   "channel_mm": 0.105
   },
   "L0050": {
    "id": "L0050",
@@ -1693,7 +2030,32 @@
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0050.json",
    "frames": {},
-   "status": "pending"
+   "status": "illegal",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 211,
+     "frac_air": 0.0,
+     "median_phi": -3.3914,
+     "max_phi": -0.7984
+    },
+    "fit": {
+     "n": 7478,
+     "median_mm": 0.0635,
+     "p90_mm": 0.3042
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0050.given.json",
+   "legal": false,
+   "car_g": 44.78313933748597,
+   "race_mass_g": 69.35,
+   "why": [
+    "P4.field_front_support_joined",
+    "P4.fw_supported"
+   ],
+   "violation": 2,
+   "error": null
   },
   "L0051": {
    "id": "L0051",
@@ -1705,7 +2067,31 @@
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0051.json",
    "frames": {},
-   "status": "pending"
+   "status": "illegal",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 198,
+     "frac_air": 0.0,
+     "median_phi": -3.1057,
+     "max_phi": -0.3894
+    },
+    "fit": {
+     "n": 7515,
+     "median_mm": 0.0624,
+     "p90_mm": 0.3053
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0051.given.json",
+   "legal": false,
+   "car_g": 49.76562921542408,
+   "race_mass_g": 70.91562921542408,
+   "why": [
+    "T8.7_front_wing_clear_air_all_parts"
+   ],
+   "violation": 1,
+   "error": null
   },
   "L0052": {
    "id": "L0052",
@@ -1716,8 +2102,38 @@
    ],
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0052.json",
-   "frames": {},
-   "status": "pending"
+   "frames": {
+    "1": {
+     "T": 0.9744373166587535,
+     "se": 0.0001341490923883593,
+     "D20": 0.529942584272644,
+     "L20": 0.2891075606932654,
+     "batch": "evo_S4B_g2"
+    }
+   },
+   "status": "scored",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 227,
+     "frac_air": 0.0,
+     "median_phi": -3.4335,
+     "max_phi": -0.7176
+    },
+    "fit": {
+     "n": 7468,
+     "median_mm": 0.0712,
+     "p90_mm": 0.278
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0052.given.json",
+   "legal": true,
+   "car_g": 46.87626859984601,
+   "race_mass_g": 69.35,
+   "why": null,
+   "frontal_mm2": 2503.3125,
+   "channel_mm": 0.055
   },
   "L0053": {
    "id": "L0053",
@@ -1729,7 +2145,32 @@
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0053.json",
    "frames": {},
-   "status": "pending"
+   "status": "illegal",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 217,
+     "frac_air": 0.0,
+     "median_phi": -3.5552,
+     "max_phi": -0.6844
+    },
+    "fit": {
+     "n": 7482,
+     "median_mm": 0.0652,
+     "p90_mm": 0.2906
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0053.given.json",
+   "legal": false,
+   "car_g": 48.780436128253115,
+   "race_mass_g": 69.93043612825312,
+   "why": [
+    "P4.field_front_support_joined",
+    "P4.fw_supported"
+   ],
+   "violation": 2,
+   "error": null
   },
   "L0054": {
    "id": "L0054",
@@ -1740,6 +2181,243 @@
    ],
    "gen": 2,
    "genome": "carhybrid/evolve/S4B/genomes/L0054.json",
+   "frames": {
+    "1": {
+     "T": 0.9708005029889892,
+     "se": 0.00025235968624880666,
+     "D20": 0.5141509906182236,
+     "L20": 0.26844273448510875,
+     "batch": "evo_S4B_g2"
+    }
+   },
+   "status": "scored",
+   "fitback": {
+    "kind": "levelset",
+    "mirror": "half + cap-free shell",
+    "centre_plane": {
+     "n": 212,
+     "frac_air": 0.0,
+     "median_phi": -3.3252,
+     "max_phi": -0.9751
+    },
+    "fit": {
+     "n": 7452,
+     "median_mm": 0.0651,
+     "p90_mm": 0.3036
+    }
+   },
+   "genome_given": "carhybrid/evolve/S4B/genomes/L0054.given.json",
+   "legal": true,
+   "car_g": 44.43805093891367,
+   "race_mass_g": 69.35,
+   "why": null,
+   "frontal_mm2": 2364.375,
+   "channel_mm": 0.085
+  },
+  "L0055": {
+   "id": "L0055",
+   "kind": "levelset",
+   "op": "mutate:support:front+ripple+ripple",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0055.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0056": {
+   "id": "L0056",
+   "kind": "levelset",
+   "op": "mutate:bump+offset",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0056.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0057": {
+   "id": "L0057",
+   "kind": "levelset",
+   "op": "mutate:ripple+bump",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0057.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0058": {
+   "id": "L0058",
+   "kind": "levelset",
+   "op": "mutate:ripple+bump",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0058.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0059": {
+   "id": "L0059",
+   "kind": "levelset",
+   "op": "mutate:layout+shape+ripple+bump+bump",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0059.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0060": {
+   "id": "L0060",
+   "kind": "levelset",
+   "op": "mutate:offset",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0060.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0061": {
+   "id": "L0061",
+   "kind": "levelset",
+   "op": "mutate:layout+shape+offset+bump",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0061.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0062": {
+   "id": "L0062",
+   "kind": "levelset",
+   "op": "mutate:support:front+offset+bump+bump",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0062.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0063": {
+   "id": "L0063",
+   "kind": "levelset",
+   "op": "mutate:ripple+bump+ripple",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0063.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0064": {
+   "id": "L0064",
+   "kind": "levelset",
+   "op": "mutate:support:front+bump+ripple",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0064.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0065": {
+   "id": "L0065",
+   "kind": "levelset",
+   "op": "mutate:bump+bump",
+   "parents": [
+    "L0023"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0065.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0066": {
+   "id": "L0066",
+   "kind": "levelset",
+   "op": "cross:x",
+   "parents": [
+    "L0029",
+    "L0023"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0066.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0067": {
+   "id": "L0067",
+   "kind": "levelset",
+   "op": "mutate:support:front+offset+bump",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0067.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0068": {
+   "id": "L0068",
+   "kind": "levelset",
+   "op": "mutate:bump+bump",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0068.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0069": {
+   "id": "L0069",
+   "kind": "levelset",
+   "op": "cross:x",
+   "parents": [
+    "L0029",
+    "L0023"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0069.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0070": {
+   "id": "L0070",
+   "kind": "levelset",
+   "op": "cross:x",
+   "parents": [
+    "L0023",
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0070.json",
+   "frames": {},
+   "status": "pending"
+  },
+  "L0071": {
+   "id": "L0071",
+   "kind": "levelset",
+   "op": "mutate:shape+support:front+bump+ripple+bump",
+   "parents": [
+    "L0029"
+   ],
+   "gen": 3,
+   "genome": "carhybrid/evolve/S4B/genomes/L0071.json",
    "frames": {},
    "status": "pending"
   }
@@ -1750,8 +2428,8 @@
  "noise": {
   "prior_s": 0.00069,
   "prior_dof": 10,
-  "ss": 1.552710034483819e-06,
-  "dof": 2
+  "ss": 3.665590959790433e-06,
+  "dof": 4
  },
  "runs": [
   {
@@ -1761,134 +2439,138 @@
   {
    "batch": "evo_S4B_g1",
    "run": "49867590783"
+  },
+  {
+   "batch": "evo_S4B_g2",
+   "run": "49905551490"
   }
  ],
- "n_designs": 54,
+ "n_designs": 71,
  "pending": {
-  "batch": "evo_S4B_g2",
+  "batch": "evo_S4B_g3",
   "parts": {
-   "evo_S4B_g2": null
+   "evo_S4B_g3": null
   },
   "cases": [
    {
-    "name": "evo_S4B_g2_L0029_k0",
-    "id": "L0029",
-    "mode": "score",
-    "k": 0
-   },
-   {
-    "name": "evo_S4B_g2_L0023_k1",
-    "id": "L0023",
-    "mode": "score",
-    "k": 1
-   },
-   {
-    "name": "evo_S4B_g2_L0001_g",
-    "id": "L0001",
-    "mode": "grad",
-    "k": 2
-   },
-   {
-    "name": "evo_S4B_g2_L0024_k3",
-    "id": "L0024",
-    "mode": "score",
-    "k": 3
-   },
-   {
-    "name": "evo_S4B_g2_L0039_k2",
-    "id": "L0039",
-    "mode": "score",
-    "k": 2
-   },
-   {
-    "name": "evo_S4B_g2_L0040_k1",
-    "id": "L0040",
-    "mode": "score",
-    "k": 1
-   },
-   {
-    "name": "evo_S4B_g2_L0041_k3",
-    "id": "L0041",
-    "mode": "score",
-    "k": 3
-   },
-   {
-    "name": "evo_S4B_g2_L0042_k1",
-    "id": "L0042",
-    "mode": "score",
-    "k": 1
-   },
-   {
-    "name": "evo_S4B_g2_L0043_k1",
-    "id": "L0043",
-    "mode": "score",
-    "k": 1
-   },
-   {
-    "name": "evo_S4B_g2_L0044_k1",
-    "id": "L0044",
-    "mode": "score",
-    "k": 1
-   },
-   {
-    "name": "evo_S4B_g2_L0045_k2",
+    "name": "evo_S4B_g3_L0045_k0",
     "id": "L0045",
     "mode": "score",
-    "k": 2
+    "k": 0
    },
    {
-    "name": "evo_S4B_g2_L0046_k3",
-    "id": "L0046",
-    "mode": "score",
-    "k": 3
-   },
-   {
-    "name": "evo_S4B_g2_L0047_k2",
-    "id": "L0047",
-    "mode": "score",
-    "k": 2
-   },
-   {
-    "name": "evo_S4B_g2_L0048_k2",
-    "id": "L0048",
-    "mode": "score",
-    "k": 2
-   },
-   {
-    "name": "evo_S4B_g2_L0049_k1",
-    "id": "L0049",
-    "mode": "score",
-    "k": 1
-   },
-   {
-    "name": "evo_S4B_g2_L0050_k3",
-    "id": "L0050",
-    "mode": "score",
-    "k": 3
-   },
-   {
-    "name": "evo_S4B_g2_L0051_k0",
-    "id": "L0051",
+    "name": "evo_S4B_g3_L0037_k0",
+    "id": "L0037",
     "mode": "score",
     "k": 0
    },
    {
-    "name": "evo_S4B_g2_L0052_k1",
-    "id": "L0052",
-    "mode": "score",
-    "k": 1
+    "name": "evo_S4B_g3_L0029_g",
+    "id": "L0029",
+    "mode": "grad",
+    "k": 3
    },
    {
-    "name": "evo_S4B_g2_L0053_k0",
-    "id": "L0053",
+    "name": "evo_S4B_g3_L0055_k0",
+    "id": "L0055",
     "mode": "score",
     "k": 0
    },
    {
-    "name": "evo_S4B_g2_L0054_k1",
-    "id": "L0054",
+    "name": "evo_S4B_g3_L0056_k2",
+    "id": "L0056",
+    "mode": "score",
+    "k": 2
+   },
+   {
+    "name": "evo_S4B_g3_L0057_k2",
+    "id": "L0057",
+    "mode": "score",
+    "k": 2
+   },
+   {
+    "name": "evo_S4B_g3_L0058_k2",
+    "id": "L0058",
+    "mode": "score",
+    "k": 2
+   },
+   {
+    "name": "evo_S4B_g3_L0059_k0",
+    "id": "L0059",
+    "mode": "score",
+    "k": 0
+   },
+   {
+    "name": "evo_S4B_g3_L0060_k1",
+    "id": "L0060",
     "mode": "score",
     "k": 1
+   },
+   {
+    "name": "evo_S4B_g3_L0061_k1",
+    "id": "L0061",
+    "mode": "score",
+    "k": 1
+   },
+   {
+    "name": "evo_S4B_g3_L0062_k3",
+    "id": "L0062",
+    "mode": "score",
+    "k": 3
+   },
+   {
+    "name": "evo_S4B_g3_L0063_k0",
+    "id": "L0063",
+    "mode": "score",
+    "k": 0
+   },
+   {
+    "name": "evo_S4B_g3_L0064_k0",
+    "id": "L0064",
+    "mode": "score",
+    "k": 0
+   },
+   {
+    "name": "evo_S4B_g3_L0065_k0",
+    "id": "L0065",
+    "mode": "score",
+    "k": 0
+   },
+   {
+    "name": "evo_S4B_g3_L0066_k3",
+    "id": "L0066",
+    "mode": "score",
+    "k": 3
+   },
+   {
+    "name": "evo_S4B_g3_L0067_k0",
+    "id": "L0067",
+    "mode": "score",
+    "k": 0
+   },
+   {
+    "name": "evo_S4B_g3_L0068_k3",
+    "id": "L0068",
+    "mode": "score",
+    "k": 3
+   },
+   {
+    "name": "evo_S4B_g3_L0069_k0",
+    "id": "L0069",
+    "mode": "score",
+    "k": 0
+   },
+   {
+    "name": "evo_S4B_g3_L0070_k0",
+    "id": "L0070",
+    "mode": "score",
+    "k": 0
+   },
+   {
+    "name": "evo_S4B_g3_L0071_k0",
+    "id": "L0071",
+    "mode": "score",
+    "k": 0
    }
   ]
  },
@@ -1898,6 +2580,9 @@
   },
   {
    "levelset": 0.9682468583256267
+  },
+  {
+   "levelset": 0.9648176229231299
   }
  ],
  "history": [
@@ -2012,9 +2697,53 @@
      "P4.machining_rear_foam_over_slot"
     ]
    }
+  },
+  {
+   "gen": 2,
+   "batch": "evo_S4B_g2",
+   "designs": 19,
+   "legal_scored": 11,
+   "illegal": 7,
+   "error": 1,
+   "errors_by_kind": {
+    "cfd": 1
+   },
+   "best_T_s": {
+    "levelset": 0.964818
+   },
+   "illegal_why": {
+    "L0043": [
+     "P4.field_support_joined",
+     "P4.rw_supported",
+     "attached_rwing"
+    ],
+    "L0044": [
+     "P4.T8.7_fw_nose",
+     "T1.22_ballast_container_enclosed",
+     "T8.7_front_wing_clear_air_all_parts"
+    ],
+    "L0046": [
+     "T5.1_diameter_min",
+     "T5.5_chamber_clear"
+    ],
+    "L0047": [
+     "team_halo_walled"
+    ],
+    "L0050": [
+     "P4.field_front_support_joined",
+     "P4.fw_supported"
+    ],
+    "L0051": [
+     "T8.7_front_wing_clear_air_all_parts"
+    ],
+    "L0053": [
+     "P4.field_front_support_joined",
+     "P4.fw_supported"
+    ]
+   }
   }
  ],
  "retuned": [],
- "prescreened_out": 3,
+ "prescreened_out": 5,
  "status": "running"
 }
