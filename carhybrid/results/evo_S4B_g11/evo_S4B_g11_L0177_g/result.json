@@ -1,0 +1,89 @@
+{
+ "case": {
+  "name": "evo_S4B_g11_L0177_g",
+  "design": "folder:/tmp/car/cfd",
+  "k": 3,
+  "bg_div": 10.0,
+  "np": 4,
+  "keep_state": "/home/runner/work/_temp/fine_adjoint/state",
+  "timeout_s": 60000,
+  "iters": 5000
+ },
+ "converged": true,
+ "state_kind": "coarse",
+ "protocol": "coarse steady adjoint state: Part 2 coarse mesh, wall functions, bounded Gauss upwind, cold, 5000 its, drag = mean of the last 800 its (not a production score)",
+ "wall_s": 393.3,
+ "iterations_run": 5000,
+ "drag_mN": 283.83953730912856,
+ "drag_block_se_mN": 0.0003775372850629966,
+ "drag_blocks_mN": [
+  283.83879220946443,
+  283.8392340764243,
+  283.8395546277715,
+  283.84056832285376
+ ],
+ "lift_mN": 91.21426415941684,
+ "solver_converged": true,
+ "residual_final": 3.2009461508869516e-05,
+ "D20_half_N_wrapper": 0.2838396383653875,
+ "L_half_N_wrapper": 0.09121448952601677,
+ "steady_drag": {
+  "iterations": 500,
+  "block": 100,
+  "block_means_mN": [
+   283.8384072557629,
+   283.83965587986194,
+   283.83945337568116,
+   283.84013211502776,
+   283.8410045306798
+  ],
+  "span_mN": 0.0025972749169227427
+ },
+ "steady_lift": {
+  "iterations": 500,
+  "block": 100,
+  "block_means_mN": [
+   91.21274998168161,
+   91.21416429893424,
+   91.21321224996744,
+   91.21577585853822,
+   91.21670116145269
+  ],
+  "span_mN": 0.003951179771078728
+ },
+ "mesh": {
+  "mesh_np": 1,
+  "mesh_decompose": null,
+  "polymesh_sha256": "dfd4720fe4243d29223a1995f0e7b543019c19529db5f53d2d6d7c81a541adc7",
+  "polymesh_files": [
+   "constant/polyMesh/points",
+   "constant/polyMesh/faces",
+   "constant/polyMesh/owner",
+   "constant/polyMesh/neighbour",
+   "constant/polyMesh/boundary"
+  ],
+  "snappy_s": 8.55,
+  "cells": 50720,
+  "points": 65687,
+  "faces": 166559,
+  "mesh_ok": true,
+  "max_skewness": 3.1308118406883096,
+  "max_nonortho": 56.25340482313068
+ },
+ "cells": 50720,
+ "kept_state": {
+  "path": "/home/runner/work/_temp/fine_adjoint/state",
+  "time": "5000",
+  "fields": [
+   "U",
+   "k",
+   "nut",
+   "omega",
+   "p",
+   "phi"
+  ],
+  "mesh_files_from_time_dirs": [],
+  "n_points_owner": 65687,
+  "n_points_file": 65687
+ }
+}
